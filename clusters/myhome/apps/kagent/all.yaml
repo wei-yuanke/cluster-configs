@@ -41,3 +41,21 @@ spec:
     grafana-mcp:
       image:
         registry: docker.m.daocloud.io/mcp
+---
+# 为kagent-ui配置一个loaderBalanacer
+apiVersion: v1
+kind: Service
+metadata:
+  name: kagent-ui-lb
+  namespace: kagent
+spec:
+  ports:
+  - name: ui
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/component: ui
+    app.kubernetes.io/instance: kagent
+    app.kubernetes.io/name: kagent
+  type: LoadBalancer
