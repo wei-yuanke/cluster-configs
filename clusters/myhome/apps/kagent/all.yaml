@@ -38,6 +38,19 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    agents:
+      kgateway-agent:
+        enabled: false
+      istio-agent:
+        enabled: false
+      argo-rollouts-agent:
+        enabled: false
+      cilium-policy-agent:
+        enabled: false
+      cilium-manager-agent:
+        enabled: false
+      cilium-debug-agent:
+        enabled: true
     grafana-mcp:
       image:
         registry: docker.m.daocloud.io/mcp
