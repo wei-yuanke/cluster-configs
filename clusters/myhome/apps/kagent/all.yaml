@@ -39,6 +39,10 @@ spec:
       interval: 10m
   values:
     agents:
+      k8s-agent:
+        enabled: false
+      kgateway-agent:
+        enabled: false
       kgateway-agent:
         enabled: false
       istio-agent:
@@ -52,6 +56,8 @@ spec:
       cilium-manager-agent:
         enabled: false
       cilium-debug-agent:
+        enabled: false
+      promql-agent:
         enabled: false
     grafana-mcp:
       image:
