@@ -50,7 +50,7 @@ spec:
       cilium-manager-agent:
         enabled: false
       cilium-debug-agent:
-        enabled: true
+        enabled: false
     grafana-mcp:
       image:
         registry: docker.m.daocloud.io/mcp
