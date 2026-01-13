@@ -43,6 +43,8 @@ spec:
         enabled: false
       istio-agent:
         enabled: false
+      observability-agent:
+        enabled: false
       argo-rollouts-agent:
         enabled: false
       cilium-policy-agent:
