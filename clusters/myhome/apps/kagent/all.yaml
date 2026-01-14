@@ -43,8 +43,6 @@ spec:
         enabled: false
       kgateway-agent:
         enabled: false
-      kgateway-agent:
-        enabled: false
       istio-agent:
         enabled: false
       observability-agent:
