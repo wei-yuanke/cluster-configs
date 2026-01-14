@@ -1,1 +1,11 @@
-
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: immich
+  namespace: flux
+spec:
+  url: https://github.com/immich-app/immich-charts.git
+  ref:
+    branch: main
+  interval: 5m
