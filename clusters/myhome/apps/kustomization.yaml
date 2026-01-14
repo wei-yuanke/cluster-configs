@@ -12,3 +12,4 @@ resources:
   - samba
   - kagent
   - prometheus-community
+  - immich
