@@ -51,6 +51,9 @@ spec:
         useAllNodes: false
         useAllDevices: false
         nodes:
+        - name: old-pro
+          devices:
+          - name: /dev/sda4        
         - name: dell
           devices:
           - name: /dev/sdb  
