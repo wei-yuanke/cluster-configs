@@ -30,3 +30,13 @@ spec:
         namespace: flux
       interval: 10m
   values: {}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: mypg
+  namespace: cnpg
+spec:
+  instances: 3
+  storage:
+    size: 1Gi
