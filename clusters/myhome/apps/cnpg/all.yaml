@@ -13,6 +13,16 @@ kind: Namespace
 metadata:
   name: cnpg
 ---
+apiVersion: v1
+data:
+  username: aW1taWNo
+  password: aW1taWNo
+kind: Secret
+metadata:
+  name: immich-secret
+  namespace: cnpg
+type: kubernetes.io/basic-auth
+---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
