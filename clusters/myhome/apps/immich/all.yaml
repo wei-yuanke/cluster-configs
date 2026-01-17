@@ -32,6 +32,7 @@ spec:
             image:
               tag: v2.0.0
             env:
+              IMMICH_MEDIA_LOCATION: "/data/immich"
               REDIS_HOSTNAME: '{{ printf "%s-valkey" .Release.Name }}'
               DB_HOSTNAME: "mypg-rw.cnpg"
               DB_USERNAME: immich
