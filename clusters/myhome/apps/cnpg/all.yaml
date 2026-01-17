@@ -7,3 +7,8 @@ metadata:
 spec:
   interval: 10m
   url: https://cloudnative-pg.github.io/charts
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cnpg
