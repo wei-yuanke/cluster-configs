@@ -59,8 +59,7 @@ spec:
           - name: /dev/sda4
         - name: new-acer
           devices:
-          - name: /dev/sda4
-          - name: /dev/sdc          
+          - name: /dev/sda4         
         - name: yo1
           devices:
           - name: /dev/nvme0n1p7
