@@ -24,4 +24,8 @@ spec:
         name: immich
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    immich:
+      persistence:
+        library:
+          existingClaim: test-pvc-ceph-block
