@@ -25,6 +25,8 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    valkey:
+      enabled: true
     immich:
       persistence:
         library:
