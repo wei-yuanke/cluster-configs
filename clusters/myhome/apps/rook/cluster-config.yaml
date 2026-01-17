@@ -54,6 +54,7 @@ spec:
         - name: dell
           devices:
           - name: /dev/sdb  
+          - name: /dev/sdc
         - name: old-acer
           devices:
           - name: /dev/sda4
