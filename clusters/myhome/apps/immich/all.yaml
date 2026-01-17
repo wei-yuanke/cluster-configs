@@ -52,7 +52,7 @@ spec:
     immich:
       persistence:
         library:
-          existingClaim: test-pvc-ceph-block
+          existingClaim: mydata-pvc
 ---
 apiVersion: v1
 kind: Service
