@@ -39,7 +39,9 @@ spec:
         name: cnpg
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    additionalArgs:
+    - --leader-elect=false
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
