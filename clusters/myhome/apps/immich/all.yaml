@@ -39,6 +39,10 @@ spec:
               DB_PASSWORD: immich
               DB_DATABASE_NAME: immich
               IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'  
+    immich:
+      persistence:
+        library:
+          existingClaim: mydata-pvc
     valkey:
       enabled: true
       controllers:
@@ -49,10 +53,26 @@ spec:
                 repository: docker.m.daocloud.io/valkey/valkey
                 tag: 9.0-alpine@sha256:1be494495248d53e3558b198a1c704e6b559d5e99fe4c926e14a8ad24d76c6fa
                 pullPolicy: IfNotPresent      
-    immich:
+    machine-learning:
+      enabled: true
+      controllers:
+        main:
+          containers:
+            main:
+              image:
+                repository: ghcr.io/immich-app/immich-machine-learning
+                pullPolicy: IfNotPresent
+              env:
+                TRANSFORMERS_CACHE: /cache
+                HF_XET_CACHE: /cache/huggingface-xet
+                MPLCONFIGDIR: /cache/matplotlib-config
       persistence:
-        library:
-          existingClaim: mydata-pvc
+        cache:
+          enabled: true
+          size: 10Gi
+          type: persistentVolumeClaim
+          accessMode: ReadWriteMany
+          storageClass: ceph-block 
 ---
 apiVersion: v1
 kind: Service
