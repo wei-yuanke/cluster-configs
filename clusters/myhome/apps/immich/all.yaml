@@ -72,7 +72,7 @@ spec:
           size: 10Gi
           type: persistentVolumeClaim
           accessMode: ReadWriteMany
-          storageClass: ceph-block 
+          storageClass: ceph-filesystem 
 ---
 apiVersion: v1
 kind: Service
