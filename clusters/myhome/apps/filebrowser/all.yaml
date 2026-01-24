@@ -15,6 +15,13 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    volumes:
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: mydata-pvc
+    volumeMounts:
+      - mountPath: /srv
+        name: shared-data  
     image:
       repository: docker.m.daocloud.io/filebrowser/filebrowser  
 ---
