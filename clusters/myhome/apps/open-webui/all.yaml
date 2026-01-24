@@ -28,4 +28,6 @@ spec:
         name: openwebui
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    ollama:
+      enabled: false
