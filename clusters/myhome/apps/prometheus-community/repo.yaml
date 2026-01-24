@@ -54,3 +54,24 @@ spec:
     app.kubernetes.io/instance: prom
     app.kubernetes.io/name: grafana
   type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prom-kube-prometheus-stack-prometheus-lb
+  namespace: monitor
+spec:
+  ports:
+  - name: http-web
+    port: 9090
+    protocol: TCP
+    targetPort: 9090
+  - appProtocol: http
+    name: reloader-web
+    port: 8080
+    protocol: TCP
+    targetPort: reloader-web
+  selector:
+    app.kubernetes.io/name: prometheus
+    operator.prometheus.io/name: prom-kube-prometheus-stack-prometheus
+  type: LoadBalancer
