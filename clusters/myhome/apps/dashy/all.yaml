@@ -27,11 +27,6 @@ spec:
           pageInfo:
             title: Dashy
             description: Welcome to your new dashboard!
-            navLinks:
-              - title: GitHub
-                path: https://github.com/Lissy93/dashy
-              - title: Documentation
-                path: https://dashy.to/docs
           appConfig:
             theme: colorful
             layout: auto
