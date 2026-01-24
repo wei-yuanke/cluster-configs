@@ -4,6 +4,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: mydata-pvc
   namespace: myshare
+  finalizers:
+  - protected.example.com/do-not-delete
 spec:
   accessModes:
     - ReadWriteMany
