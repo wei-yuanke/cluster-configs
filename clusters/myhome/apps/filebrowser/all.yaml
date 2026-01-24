@@ -14,4 +14,6 @@ spec:
         name: selfhosted-helmcharts
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    image:
+      repository: docker.m.daocloud.io/filebrowser/filebrowser  
