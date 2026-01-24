@@ -16,6 +16,8 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    toolbox:
+      enabled: true  
     operatorNamespace: rook-ceph
     clusterName: rook-ceph
     cephClusterSpec:
