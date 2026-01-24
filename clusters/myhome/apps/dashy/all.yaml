@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: dashy
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://vyrtualsynthese.github.io/selfhosted-helmcharts/
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -20,7 +11,7 @@ spec:
       chart: dashy
       sourceRef:
         kind: HelmRepository
-        name: dashy
+        name: selfhosted-helmcharts
         namespace: flux
       interval: 10m
   values: {}
