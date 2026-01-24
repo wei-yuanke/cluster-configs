@@ -25,8 +25,8 @@ spec:
       configMapContent:
         conf: |- 
           pageInfo:
-            title: Dashy
-            description: Welcome to your new dashboard!
+            title: MyHomeLab
+            description: Welcome to HomeLab!
           appConfig:
             theme: colorful
             layout: auto
