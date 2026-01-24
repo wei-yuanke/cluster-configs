@@ -5,7 +5,7 @@ resources:
   - helm-repo.yaml
   - kube-stack
   - metallb
-  - nginx
+  #- nginx
   - rook
   - cert-manager
   - rocm-operator
