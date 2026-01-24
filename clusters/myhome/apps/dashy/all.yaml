@@ -7,3 +7,20 @@ metadata:
 spec:
   interval: 10m
   url: https://vyrtualsynthese.github.io/selfhosted-helmcharts/
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: dashy
+  namespace: myshare
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: dashy
+      sourceRef:
+        kind: HelmRepository
+        name: dashy
+        namespace: flux
+      interval: 10m
+  values: {}
