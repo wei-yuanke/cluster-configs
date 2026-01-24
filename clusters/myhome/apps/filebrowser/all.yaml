@@ -17,3 +17,19 @@ spec:
   values:
     image:
       repository: docker.m.daocloud.io/filebrowser/filebrowser  
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: filebrowser-lb
+  namespace: myshare
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/instance: filebrowser
+    app.kubernetes.io/name: filebrowser
+  type: LoadBalancer
