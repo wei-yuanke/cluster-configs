@@ -44,7 +44,10 @@ spec:
       storage:
         useAllNodes: false
         useAllDevices: false
-        nodes:    
+        nodes: 
+        - name: thinkpad
+          devices:
+          - name: /dev/mapper/fedora_thinkpad-cephostd
         - name: dell
           devices:
           - name: /dev/sdb  
