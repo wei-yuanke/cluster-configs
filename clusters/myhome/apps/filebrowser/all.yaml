@@ -1,1 +1,17 @@
-
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: filebrowser
+  namespace: myshare
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: filebrowser
+      sourceRef:
+        kind: HelmRepository
+        name: selfhosted-helmcharts
+        namespace: flux
+      interval: 10m
+  values: {}
