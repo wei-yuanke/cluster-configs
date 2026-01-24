@@ -30,6 +30,13 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: dashy-vol
+    volumeMounts:
+      - mountPath: /app/user-data
+        name: config  
     image:
       repository: docker.m.daocloud.io/lissy93/dashy  
     static:
