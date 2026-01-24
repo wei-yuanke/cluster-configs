@@ -106,9 +106,14 @@ spec:
                   title: 监控大盘
                   url: http://192.168.3.206
                   id: 1_54204_
+                - &ref_9
+                  title: 网盘
+                  url: http://192.168.3.207/
+                  id: 2_54204_
               filteredItems:
                 - *ref_7
-                - *ref_8    
+                - *ref_8
+                - *ref_9
 ---
 apiVersion: v1
 kind: Service
