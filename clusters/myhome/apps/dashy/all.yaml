@@ -27,6 +27,11 @@ spec:
           pageInfo:
             title: Dashy
             description: Welcome to your new dashboard!
+            navLinks:
+              - title: GitHub
+                path: https://github.com/Lissy93/dashy
+              - title: Documentation
+                path: https://dashy.to/docs
           appConfig:
             theme: colorful
             layout: auto
@@ -100,9 +105,44 @@ spec:
                   statusCheck: true
                   statusCheckAllowInsecure: true
                   id: 1_102388_newacer
+                - &ref_8
+                  title: yo1
+                  url: https://192.168.3.98:9090
+                  statusCheck: true
+                  statusCheckAllowInsecure: true
+                  id: 2_102388_yo
+                - &ref_9
+                  title: old-pro
+                  url: https://192.168.3.97:9090/
+                  statusCheck: true
+                  statusCheckAllowInsecure: true
+                  id: 3_102388_oldpro
+                - &ref_10
+                  title: dell
+                  url: https://192.168.3.96:9090/
+                  statusCheck: true
+                  statusCheckAllowInsecure: true
+                  id: 4_102388_dell
+                - &ref_11
+                  title: air
+                  url: https://192.168.3.95:9090/
+                  statusCheck: true
+                  statusCheckAllowInsecure: true
+                  id: 5_102388_air
+                - &ref_12
+                  title: thinkpad
+                  url: https://192.168.3.94:9090/
+                  statusCheck: true
+                  statusCheckAllowInsecure: true
+                  id: 6_102388_thinkpad
               filteredItems:
                 - *ref_6
-                - *ref_7        
+                - *ref_7
+                - *ref_8
+                - *ref_9
+                - *ref_10
+                - *ref_11
+                - *ref_12      
 ---
 apiVersion: v1
 kind: Service
