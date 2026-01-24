@@ -18,23 +18,15 @@ spec:
     image:
       repository: docker.m.daocloud.io/lissy93/dashy  
     static:
-      # If set to true, configuration will be overwritten on every new releases.
-      enabled: true
-    
+      enabled: true    
       # -- Set this to the name of a secret to load configuration from. If defined, values in the secret will override values in configs
       existingSecret: ""
-    
       # Customize config.yaml https://github.com/Lissy93/dashy/blob/master/docs/configuring.md for more information.
       configMapContent:
         conf: |- 
           pageInfo:
             title: Dashy
             description: Welcome to your new dashboard!
-            navLinks:
-              - title: GitHub
-                path: https://github.com/Lissy93/dashy
-              - title: Documentation
-                path: https://dashy.to/docs
           appConfig:
             theme: colorful
             layout: auto
