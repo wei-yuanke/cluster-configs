@@ -58,9 +58,6 @@ spec:
           devices:
           - name: /dev/sdb  
           - name: /dev/sdc
-        - name: old-acer
-          devices:
-          - name: /dev/sda4
         - name: new-acer
           devices:
           - name: /dev/sda4         
