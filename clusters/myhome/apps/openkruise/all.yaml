@@ -8,17 +8,11 @@ spec:
   interval: 10m
   url: https://openkruise.github.io/charts/
 ---
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: openkruise
----
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: ok
-  namespace: openkruise
+  namespace: kube-system
 spec:
   interval: 10m
   chart:
