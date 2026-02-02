@@ -28,4 +28,7 @@ spec:
         name: tailscale
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    operatorConfig:
+      image:
+        repository: ghcr.io/tailscale/k8s-operator
