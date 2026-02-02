@@ -29,4 +29,8 @@ spec:
         name: twingate
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    twingateOperator:
+      existingAPIKeySecret:
+        name: tw-secret
+        key: TWINGATE_API_KEY
