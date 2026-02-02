@@ -47,7 +47,7 @@ metadata:
 spec:
   imagePolicy:
     provider: dockerhub
-#     schedule: "0 0 * * *"
+    schedule: "0 0 * * *"
 # ---
 # apiVersion: twingate.com/v1beta
 # kind: TwingateResource
