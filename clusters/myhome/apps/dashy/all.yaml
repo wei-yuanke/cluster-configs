@@ -57,3 +57,20 @@ spec:
     app.kubernetes.io/instance: dashy
     app.kubernetes.io/name: dashy
   type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashy-tailscale
+  namespace: myshare
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/instance: dashy
+    app.kubernetes.io/name: dashy
+  type: LoadBalancer
+  loadBalancerClass: tailscale
