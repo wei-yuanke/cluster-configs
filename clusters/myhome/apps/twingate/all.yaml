@@ -31,6 +31,7 @@ spec:
       interval: 10m
   values:
     twingateOperator:
+      remoteNetworkId: "UmVtb3RlTmV0d29yazoyNTg2MTQ="
       existingAPIKeySecret:
         name: tw-secret
         key: TWINGATE_API_KEY
