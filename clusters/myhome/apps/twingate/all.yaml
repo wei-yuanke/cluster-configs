@@ -70,4 +70,4 @@ spec:
     namespace: twingate
   principalExternalRef:
     type: group
-    name: DevOps Engineers
+    name: Everyone
