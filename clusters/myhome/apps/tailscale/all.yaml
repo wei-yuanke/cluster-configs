@@ -29,6 +29,9 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    proxyConfig:
+      image:
+        repository: ghcr.io/tailscale/tailscale
     operatorConfig:
       image:
         repository: ghcr.io/tailscale/k8s-operator
