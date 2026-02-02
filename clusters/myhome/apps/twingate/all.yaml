@@ -3,3 +3,13 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: twingate
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: twingate
+  namespace: flux
+spec:
+  type: "oci"
+  url: oci://ghcr.io/twingate/helmcharts
+  interval: 5m
