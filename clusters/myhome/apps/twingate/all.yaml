@@ -47,27 +47,27 @@ metadata:
 spec:
   imagePolicy:
     provider: dockerhub
-    schedule: "0 0 * * *"
----
-apiVersion: twingate.com/v1beta
-kind: TwingateResource
-metadata:
-  name: myshare-dashy-lb
-  namespace: twingate
-spec:
-  name: 
-  address: dashy-lb.myshare.svc.cluster.local
-  alias: myshare-dashy-lb
----
-apiVersion: twingate.com/v1beta
-kind: TwingateResourceAccess
-metadata:
-  name: myshare-dashy-lb-access
-  namespace: twingate
-spec:
-  resourceRef:
-    name: myshare-dashy-lb
-    namespace: twingate
-  principalExternalRef:
-    type: group
-    name: Everyone
+#     schedule: "0 0 * * *"
+# ---
+# apiVersion: twingate.com/v1beta
+# kind: TwingateResource
+# metadata:
+#   name: myshare-dashy-lb
+#   namespace: twingate
+# spec:
+#   name: 
+#   address: dashy-lb.myshare.svc.cluster.local
+#   alias: myshare-dashy-lb
+# ---
+# apiVersion: twingate.com/v1beta
+# kind: TwingateResourceAccess
+# metadata:
+#   name: myshare-dashy-lb-access
+#   namespace: twingate
+# spec:
+#   resourceRef:
+#     name: myshare-dashy-lb
+#     namespace: twingate
+#   principalExternalRef:
+#     type: group
+#     name: Everyone
