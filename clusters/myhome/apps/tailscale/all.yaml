@@ -1,3 +1,4 @@
+# https://tailscale.com/kb/1236/kubernetes-operator
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
