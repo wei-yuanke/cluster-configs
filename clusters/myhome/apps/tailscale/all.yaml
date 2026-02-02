@@ -35,3 +35,4 @@ spec:
     operatorConfig:
       image:
         repository: ghcr.io/tailscale/k8s-operator
+        pullPolicy: IfNotPresent
