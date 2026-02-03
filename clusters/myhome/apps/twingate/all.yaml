@@ -48,7 +48,7 @@ metadata:
 spec:
   image:
     repository: twingate/connector
-    tag: "latest"
+    tag: "1.67.0"
 # ---
 # apiVersion: twingate.com/v1beta
 # kind: TwingateResource
