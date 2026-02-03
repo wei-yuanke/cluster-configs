@@ -46,9 +46,9 @@ metadata:
   name: my-connector
   namespace: twingate
 spec:
-  imagePolicy:
-    provider: dockerhub
-    schedule: "0 0 * * *"
+  image:
+    repository: twingate/connector
+    tag: "latest"
 # ---
 # apiVersion: twingate.com/v1beta
 # kind: TwingateResource
