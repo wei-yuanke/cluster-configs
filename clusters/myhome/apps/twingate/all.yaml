@@ -58,7 +58,7 @@ metadata:
 spec:
   name: myshare-dashy-lb
   address: dashy-lb.myshare.svc.cluster.local
-  alias: myshare-dashy-lb
+  alias: myshare-dashy-lb.twingate
 ---
 apiVersion: twingate.com/v1beta
 kind: TwingateResourceAccess
