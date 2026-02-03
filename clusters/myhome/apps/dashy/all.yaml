@@ -80,8 +80,8 @@ kind: Ingress
 metadata:
   name: dashy
   namespace: myshare
-  annotations:
-    tailscale.com/funnel: "true"
+  # annotations:
+  #   tailscale.com/funnel: "true"
 spec:
   defaultBackend:
     service:
