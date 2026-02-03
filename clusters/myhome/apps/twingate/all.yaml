@@ -49,16 +49,16 @@ spec:
   image:
     repository: twingate/connector
     tag: "1.67.0"
-# ---
-# apiVersion: twingate.com/v1beta
-# kind: TwingateResource
-# metadata:
-#   name: myshare-dashy-lb
-#   namespace: twingate
-# spec:
-#   name: 
-#   address: dashy-lb.myshare.svc.cluster.local
-#   alias: myshare-dashy-lb
+---
+apiVersion: twingate.com/v1beta
+kind: TwingateResource
+metadata:
+  name: myshare-dashy-lb
+  namespace: twingate
+spec:
+  name: myshare-dashy-lb
+  address: dashy-lb.myshare.svc.cluster.local
+  alias: myshare-dashy-lb
 # ---
 # apiVersion: twingate.com/v1beta
 # kind: TwingateResourceAccess
