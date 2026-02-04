@@ -42,7 +42,7 @@ spec:
         tag: "0.2.12"
         pullPolicy: IfNotPresent
       proxy:
-        repository: docker.m.daocloud.io/libray/nginx
+        repository: docker.m.daocloud.io/library/nginx
         tag: latest
         pullPolicy: IfNotPresent
       ssrfProxy:
