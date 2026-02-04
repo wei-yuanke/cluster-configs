@@ -12,3 +12,19 @@ metadata:
 spec:
   interval: 10m
   url: https://borispolonsky.github.io/dify-helm
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: dify
+  namespace: dify
+spec:
+  chart:
+    spec:
+      chart: dify
+      sourceRef:
+        kind: HelmRepository
+        name: dify
+        namespace: flux
+  interval: 10m
+  values: {}
