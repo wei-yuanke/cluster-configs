@@ -3,3 +3,12 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: dify
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: dify
+  namespace: flux
+spec:
+  interval: 10m
+  url: https://borispolonsky.github.io/dify-helm
