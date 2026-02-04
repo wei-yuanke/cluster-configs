@@ -51,6 +51,17 @@ spec:
     tag: "1.67.0"
 ---
 apiVersion: twingate.com/v1beta
+kind: TwingateConnector
+metadata:
+  name: my-connector-2
+  namespace: twingate
+spec:
+  hasStatusNotificationsEnabled: true
+  image:
+    repository: twingate/connector
+    tag: "1.67.0"    
+---
+apiVersion: twingate.com/v1beta
 kind: TwingateResource
 metadata:
   name: myshare-dashy-lb
