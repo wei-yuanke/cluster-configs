@@ -28,10 +28,35 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    image:
+      api:
+        repository: docker.m.daocloud.io/langgenius/dify-api
+        tag: "1.10.1-fix.1"
+        pullPolicy: IfNotPresent
+      web:
+        repository: docker.m.daocloud.io/langgenius/dify-web
+        tag: "1.10.1-fix.1"
+        pullPolicy: IfNotPresent
+      sandbox:
+        repository: docker.m.daocloud.io/langgenius/dify-sandbox
+        tag: "0.2.12"
+        pullPolicy: IfNotPresent
+      proxy:
+        repository: docker.m.daocloud.io/libray/nginx
+        tag: latest
+        pullPolicy: IfNotPresent
+      ssrfProxy:
+        repository: docker.m.daocloud.io/ubuntu/squid
+        tag: latest
+        pullPolicy: IfNotPresent
+      pluginDaemon:
+        repository: docker.m.daocloud.io/langgenius/dify-plugin-daemon
+        tag: 0.4.1-local
+        pullPolicy: IfNotPresent
     api:
       persistence:
         persistentVolumeClaim:
-          storageClass: ceph-filesystem  
+          storageClass: ceph-filesystem
     pluginDaemon:
       persistence:
         persistentVolumeClaim:
