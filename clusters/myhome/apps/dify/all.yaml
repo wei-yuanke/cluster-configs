@@ -27,4 +27,8 @@ spec:
         name: dify
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    pluginDaemon:
+      persistence:
+        persistentVolumeClaim:
+          storageClass: ceph-filesystem
