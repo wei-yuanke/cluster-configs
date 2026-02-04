@@ -28,6 +28,10 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    api:
+      persistence:
+        persistentVolumeClaim:
+          storageClass: ceph-filesystem  
     pluginDaemon:
       persistence:
         persistentVolumeClaim:
