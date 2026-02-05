@@ -72,3 +72,20 @@ spec:
     postgresql:
       image:
         registry: docker.m.daocloud.io
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dify-lb
+  namespace: dify
+spec:
+  ports:
+  - name: http-dify
+    port: 80
+    protocol: TCP
+    targetPort: dify
+  selector:
+    app.kubernetes.io/instance: dify
+    app.kubernetes.io/name: dify
+    component: proxy
+  type: LoadBalancer
