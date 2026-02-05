@@ -21,3 +21,4 @@ resources:
   - twingate
   - tailscale
   - dify
+  - cloudshell
