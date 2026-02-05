@@ -29,12 +29,12 @@ spec:
         namespace: flux
       interval: 10m
   values: {}
----
-apiVersion: cloudshell.cloudtty.io/v1alpha1
-kind: CloudShell
-metadata:
-  name: local-cluster-sample
-spec:
-  commandAction: "bash"
-  ttl: 500
-  once: false
+# ---
+# apiVersion: cloudshell.cloudtty.io/v1alpha1
+# kind: CloudShell
+# metadata:
+#   name: local-cluster-sample
+# spec:
+#   commandAction: "bash"
+#   ttl: 500
+#   once: false
