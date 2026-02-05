@@ -57,38 +57,38 @@ spec:
     app.kubernetes.io/instance: dashy
     app.kubernetes.io/name: dashy
   type: LoadBalancer
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: dashy-tailscale
-  namespace: myshare
-spec:
-  ports:
-  - name: http
-    port: 80
-    protocol: TCP
-    targetPort: http
-  selector:
-    app.kubernetes.io/instance: dashy
-    app.kubernetes.io/name: dashy
-  type: LoadBalancer
-  loadBalancerClass: tailscale
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: dashy
-  namespace: myshare
-  # annotations:
-  #   tailscale.com/funnel: "true"
-spec:
-  defaultBackend:
-    service:
-      name: dashy
-      port:
-        number: 8080
-  ingressClassName: tailscale
-  tls:
-  - hosts:
-    - dashy-ingress
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: dashy-tailscale
+#   namespace: myshare
+# spec:
+#   ports:
+#   - name: http
+#     port: 80
+#     protocol: TCP
+#     targetPort: http
+#   selector:
+#     app.kubernetes.io/instance: dashy
+#     app.kubernetes.io/name: dashy
+#   type: LoadBalancer
+#   loadBalancerClass: tailscale
+# ---
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: dashy
+#   namespace: myshare
+#   # annotations:
+#   #   tailscale.com/funnel: "true"
+# spec:
+#   defaultBackend:
+#     service:
+#       name: dashy
+#       port:
+#         number: 8080
+#   ingressClassName: tailscale
+#   tls:
+#   - hosts:
+#     - dashy-ingress
