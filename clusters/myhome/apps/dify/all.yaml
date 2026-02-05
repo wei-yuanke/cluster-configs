@@ -28,6 +28,11 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    weaviate:
+      initContainers:
+        sysctlInitContainer:
+          image:
+            registry: docker.m.daocloud.io
     image:
       api:
         repository: docker.m.daocloud.io/langgenius/dify-api
