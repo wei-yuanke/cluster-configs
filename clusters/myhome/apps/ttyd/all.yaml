@@ -57,6 +57,20 @@ spec:
   selector:
     app: ttyd
   type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ttyd-lb
+  namespace: ttyd
+spec:
+  ports:
+  - name: http
+    port: 10891
+    protocol: TCP
+  selector:
+    app: ttyd
+  type: LoadBalancer
 # ---
 # apiVersion: networking.k8s.io/v1
 # kind: Ingress
