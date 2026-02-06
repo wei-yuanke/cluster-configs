@@ -24,7 +24,7 @@ data:
     http:
       addr: :5000
       headers:
-        Access-Control-Allow-Origin: ['*']
+        Access-Control-Allow-Origin: ['*', 'http://192.168.3.213']
         Access-Control-Allow-Headers: ['Accept', 'Cache-Control']
         Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS'] # Optional        
         X-Content-Type-Options: [nosniff]
