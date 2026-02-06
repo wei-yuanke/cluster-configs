@@ -25,6 +25,17 @@ spec:
         kubernetes.io/hostname: old-pro  # 使用 nodeSelector 调度到指定节点
       containers:
       - name: registry
+        env:
+        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Origin
+          value: '[http://192.168.3.213]'
+        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Methods
+          value: '[HEAD,GET,OPTIONS,DELETE]'
+        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Credentials
+          value: '[true]'
+        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Headers
+          value: '[Authorization,Accept,Cache-Control]'
+        - name: REGISTRY_HTTP_HEADERS_Access-Control-Expose-Headers
+          value: '[Docker-Content-Digest]'        
         image: docker.m.daocloud.io/library/registry:2
         ports:
         - containerPort: 5000
