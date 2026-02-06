@@ -49,3 +49,13 @@ spec:
     targetPort: 5000
     protocol: TCP
   type: ClusterIP
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: joxit
+  namespace: flux
+spec:
+  type: "oci"
+  url: https://helm.joxit.dev
+  interval: 5m
