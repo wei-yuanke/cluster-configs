@@ -4,6 +4,36 @@ kind: Namespace
 metadata:
   name: docker-registry
 ---
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: docker-registry-config
+  namespace: docker-registry
+data:
+  config.yml: |
+    version: 0.1
+    log:
+      fields:
+        service: registry
+    storage:
+      cache:
+        blobdescriptor: inmemory
+      filesystem:
+        rootdirectory: /var/lib/registry
+    http:
+      addr: :5000
+      headers:
+        Access-Control-Allow-Origin: ['*']
+        Access-Control-Allow-Headers: ['Accept', 'Cache-Control']
+        Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS'] # Optional        
+        X-Content-Type-Options: [nosniff]
+    health:
+      storagedriver:
+        enabled: true
+        interval: 10s
+        threshold: 3
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -25,17 +55,6 @@ spec:
         kubernetes.io/hostname: old-pro  # 使用 nodeSelector 调度到指定节点
       containers:
       - name: registry
-        env:
-        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Origin
-          value: '[http://192.168.3.213]'
-        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Methods
-          value: '[HEAD,GET,OPTIONS,DELETE]'
-        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Credentials
-          value: '[true]'
-        - name: REGISTRY_HTTP_HEADERS_Access-Control-Allow-Headers
-          value: '[Authorization,Accept,Cache-Control]'
-        - name: REGISTRY_HTTP_HEADERS_Access-Control-Expose-Headers
-          value: '[Docker-Content-Digest]'        
         image: docker.m.daocloud.io/library/registry:2
         ports:
         - containerPort: 5000
@@ -43,7 +62,12 @@ spec:
         volumeMounts:
         - name: registry-storage
           mountPath: /var/lib/registry
+        - name: registry-config
+          mountPath: /etc/docker/registry          
       volumes:
+      - name: registry-config
+        configMap:
+          name: docker-registry-config        
       - name: registry-storage
         hostPath:
           path: /localdisk/docker-registry
