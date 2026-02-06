@@ -79,3 +79,5 @@ spec:
     ui:
       dockerRegistryUrl: "http://docker-registry:5000"
       image: docker.m.daocloud.io/joxit/docker-registry-ui:2.5.2
+      service:
+        type: LoadBalancer
