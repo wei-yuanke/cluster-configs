@@ -76,4 +76,6 @@ spec:
         name: joxit
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    ui:
+      dockerRegistryUrl: "http://docker-registry:5000"
