@@ -30,6 +30,32 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    searxng:
+      config:
+        use_default_settings: true
+        server:  
+          limiter: false
+        search:
+          formats:
+          - html
+          - json
+        engines:
+        - name: 360search
+          engine: 360search
+          disabled: false
+        - name: sogou
+          engine: sogou
+          disabled: false
+        - name: bing
+          disabled: false
+        - name: bilibili
+          engine: bilibili
+          disabled: false
+        # 禁用不稳定的国外引擎
+        - name: duckduckgo
+          disabled: true
+        - name: wikipedia
+          disabled: true  
     image:
       repository: docker.m.daocloud.io/searxng/searxng
       tag: latest
