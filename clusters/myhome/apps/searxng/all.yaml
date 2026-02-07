@@ -30,6 +30,9 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    persistence:
+      config:
+        enabled: true
     searxng:
       config:
         use_default_settings: true
