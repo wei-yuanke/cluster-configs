@@ -24,3 +24,4 @@ resources:
   - cloudshell
   - ttyd
   - docker-registry
+  - searxng
