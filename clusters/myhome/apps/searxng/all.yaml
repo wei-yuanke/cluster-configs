@@ -29,4 +29,8 @@ spec:
         name: searxng
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    image:
+      repository: docker.m.daocloud.io/searxng/searxng
+      tag: latest
+      pullPolicy: IfNotPresent
