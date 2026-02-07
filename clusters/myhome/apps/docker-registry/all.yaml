@@ -87,6 +87,20 @@ spec:
     protocol: TCP
   type: ClusterIP
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docker-registry-lb
+  namespace: docker-registry
+spec:
+  selector:
+    app: docker-registry
+  ports:
+  - port: 5000
+    targetPort: 5000
+    protocol: TCP
+  type: LoadBalancer
+---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
