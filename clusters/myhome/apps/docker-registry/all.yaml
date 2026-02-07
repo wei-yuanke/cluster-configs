@@ -4,7 +4,6 @@ kind: Namespace
 metadata:
   name: docker-registry
 ---
----
 apiVersion: v1
 kind: ConfigMap
 metadata:
