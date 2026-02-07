@@ -34,3 +34,19 @@ spec:
       repository: docker.m.daocloud.io/searxng/searxng
       tag: latest
       pullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sxng-searxng-lb
+  namespace: searxng
+spec:
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/instance: sxng
+    app.kubernetes.io/name: searxng
+  type: LoadBalancer
