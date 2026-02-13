@@ -43,7 +43,6 @@ spec:
       nodeSelector: {}
       tolerations: []
       affinity: {}
-    
     postgres:
       local_setup: true
       image: docker.m.daocloud.io/library/postgres:15.7-alpine
