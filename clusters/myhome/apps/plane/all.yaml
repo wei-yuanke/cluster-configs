@@ -30,5 +30,22 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    minio:
+      image: docker.m.daocloud.io/minio/minio:latest
+      image_mc: docker.m.daocloud.io/minio/mc:latest
+      local_setup: true
+      pullPolicy: IfNotPresent
+      root_password: password
+      root_user: admin
+      storageClass: ""
+      volumeSize: 1Gi
+      assign_cluster_ip: false
+      labels: {}
+      annotations: {}
+      nodeSelector: {}
+      tolerations: []
+      affinity: {}
+      env:
+        minio_endpoint_ssl: false  
     ingress:
       enabled: false  
