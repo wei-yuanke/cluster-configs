@@ -30,6 +30,33 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    redis:
+      local_setup: true
+      image: docker.m.daocloud.io/valkey/valkey:7.2.11-alpine
+      servicePort: 6379
+      storageClass: ""
+      volumeSize: 100Mi
+      pullPolicy: IfNotPresent
+      assign_cluster_ip: false
+      labels: {}
+      annotations: {}
+      nodeSelector: {}
+      tolerations: []
+      affinity: {}
+    
+    postgres:
+      local_setup: true
+      image: docker.m.daocloud.io/library/postgres:15.7-alpine
+      servicePort: 5432
+      storageClass: ""
+      volumeSize: 1Gi
+      pullPolicy: IfNotPresent
+      assign_cluster_ip: false
+      labels: {}
+      annotations: {}
+      nodeSelector: {}
+      tolerations: []
+      affinity: {}  
     minio:
       image: docker.m.daocloud.io/minio/minio:latest
       image_mc: docker.m.daocloud.io/minio/mc:latest
