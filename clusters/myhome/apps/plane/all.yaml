@@ -29,4 +29,6 @@ spec:
         name: plane
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    ingress:
+      enabled: false  
