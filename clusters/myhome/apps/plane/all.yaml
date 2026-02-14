@@ -47,64 +47,15 @@ spec:
       minioHost: "plane-minio.example.com"
       rabbitmqHost: "plane-mq.example.com"
       ingressClass: "nginx"
-      ingress_annotations: { "nginx.ingress.kubernetes.io/proxy-body-size": "5m" }  
     rabbitmq:
       local_setup: true
       image: docker.m.daocloud.io/library/rabbitmq:3.13.6-management-alpine
-      pullPolicy: IfNotPresent
-      servicePort: 5672
-      managementPort: 15672
-      storageClass: ""
-      volumeSize: 100Mi
-      default_user: plane
-      default_password: plane
-      external_rabbitmq_url: ''
-      assign_cluster_ip: false
-      labels: {}
-      annotations: {}
-      nodeSelector: {}
-      tolerations: []
-      affinity: {}  
     redis:
       local_setup: true
       image: docker.m.daocloud.io/valkey/valkey:7.2.11-alpine
-      servicePort: 6379
-      storageClass: ""
-      volumeSize: 100Mi
-      pullPolicy: IfNotPresent
-      assign_cluster_ip: false
-      labels: {}
-      annotations: {}
-      nodeSelector: {}
-      tolerations: []
-      affinity: {}
     postgres:
       local_setup: true
       image: docker.m.daocloud.io/library/postgres:15.7-alpine
-      servicePort: 5432
-      storageClass: ""
-      volumeSize: 1Gi
-      pullPolicy: IfNotPresent
-      assign_cluster_ip: false
-      labels: {}
-      annotations: {}
-      nodeSelector: {}
-      tolerations: []
-      affinity: {}  
     minio:
       image: docker.m.daocloud.io/minio/minio:latest
       image_mc: docker.m.daocloud.io/minio/mc:latest
-      local_setup: true
-      pullPolicy: IfNotPresent
-      root_password: password
-      root_user: admin
-      storageClass: ""
-      volumeSize: 1Gi
-      assign_cluster_ip: false
-      labels: {}
-      annotations: {}
-      nodeSelector: {}
-      tolerations: []
-      affinity: {}
-      env:
-        minio_endpoint_ssl: false  
