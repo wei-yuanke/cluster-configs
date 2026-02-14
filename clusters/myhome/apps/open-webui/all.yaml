@@ -49,3 +49,20 @@ spec:
     app.kubernetes.io/component: open-webui
     app.kubernetes.io/instance: openwebui
   type: LoadBalancer
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: openwebui
+  namespace: cnpg
+spec:
+  bootstrap:
+    initdb:
+      database: openwebui
+      owner: openwebui
+      secret:
+        name: immich-secret
+  instances: 1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
+  storage:
+    size: 10Gi
