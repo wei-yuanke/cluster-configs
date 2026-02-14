@@ -33,5 +33,3 @@ spec:
       tmpVolumesStorageClassName: ceph-filesystem
     persistence:
       storageClassName: ceph-filesystem
-    image:
-      registry: "docker.m.daocloud.io"  
