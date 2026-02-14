@@ -29,6 +29,7 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    databaseUrl: "postgresql://immich:immich@openwebui-rw.cnpg.svc:5432/openwebui"
     ollamaUrls:
     - "http://192.168.3.98:11434"
     ollama:
