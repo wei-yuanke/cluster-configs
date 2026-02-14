@@ -31,5 +31,4 @@ spec:
   values:
     controller:
       admissionWebhooks:
-        certManager:
-          enabled: true
+        enabled: false
