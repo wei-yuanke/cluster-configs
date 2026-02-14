@@ -3,3 +3,12 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: nginx-ingress
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: nginx-ingress
+  namespace: flux
+spec:
+  interval: 10m
+  url: https://kubernetes.github.io/ingress-nginx
