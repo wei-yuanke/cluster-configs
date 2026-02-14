@@ -28,4 +28,6 @@ spec:
         name: openproject
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    image:
+      registry: "docker.m.daocloud.io"  
