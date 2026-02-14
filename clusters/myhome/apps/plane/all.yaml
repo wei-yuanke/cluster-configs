@@ -59,3 +59,18 @@ spec:
     minio:
       image: docker.m.daocloud.io/minio/minio:latest
       image_mc: docker.m.daocloud.io/minio/mc:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: p-api-lb
+  namespace: plane
+spec:
+  ports:
+  - name: api-8000
+    port: 8000
+    protocol: TCP
+    targetPort: 8000
+  selector:
+    app.name: plane-p-api
+  type: LoadBalancer
