@@ -108,5 +108,3 @@ spec:
       affinity: {}
       env:
         minio_endpoint_ssl: false  
-    ingress:
-      enabled: false  
