@@ -19,6 +19,17 @@ metadata:
   name: p
   namespace: plane
 spec:
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Job
+              name: ".*-minio-bucket-.*"  
+              namespace: plane
+            patch: |
+              - op: replace
+                path: /spec/template/spec/initContainers/0/image
+                value: busybox:1.37.0
   interval: 10m
   chart:
     spec:
