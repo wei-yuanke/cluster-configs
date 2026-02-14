@@ -29,6 +29,10 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    openproject:
+      tmpVolumesStorageClassName: ceph-filesystem
+    persistence:
+      storageClassName: ceph-filesystem
     memcached:
       bundled: true
       image:
