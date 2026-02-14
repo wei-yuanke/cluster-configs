@@ -31,6 +31,7 @@ spec:
   values:
     controller:
       admissionWebhooks:
+        enabled: false
         patch:
           enabled: true
           image:
