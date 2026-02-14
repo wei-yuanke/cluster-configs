@@ -30,9 +30,9 @@ spec:
               - op: replace
                 path: /spec/template/spec/initContainers/0/image
                 value: busybox:1.37.0
-            - op: add
-              path: /spec/template/spec/initContainers/0/imagePullPolicy
-              value: IfNotPresent                
+              - op: add
+                path: /spec/template/spec/initContainers/0/imagePullPolicy
+                value: IfNotPresent                
   interval: 10m
   chart:
     spec:
