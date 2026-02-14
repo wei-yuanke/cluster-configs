@@ -29,5 +29,9 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    memcached:
+      bundled: true
+      image:
+        repository: docker.m.daocloud.io/bitnamilegacy/memcached  
     image:
       registry: "docker.m.daocloud.io"  
