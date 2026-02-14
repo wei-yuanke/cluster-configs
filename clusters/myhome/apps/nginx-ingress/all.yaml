@@ -28,4 +28,8 @@ spec:
         name: nginx-ingress
         namespace: flux
       interval: 10m
-  values: {}
+  values:
+    controller:
+      admissionWebhooks:
+        certManager:
+          enabled: true
