@@ -33,9 +33,5 @@ spec:
       tmpVolumesStorageClassName: ceph-filesystem
     persistence:
       storageClassName: ceph-filesystem
-    memcached:
-      bundled: true
-      image:
-        repository: docker.m.daocloud.io/bitnamilegacy/memcached  
     image:
       registry: "docker.m.daocloud.io"  
