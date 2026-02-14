@@ -27,3 +27,4 @@ resources:
   - searxng
   - plane
   - nginx-ingress
+  - openproject
