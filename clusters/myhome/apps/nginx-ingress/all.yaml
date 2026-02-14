@@ -30,6 +30,13 @@ spec:
       interval: 10m
   values:
     controller:
+      admissionWebhooks:
+        patch:
+          enabled: true
+          image:
+            image: ingress-nginx/kube-webhook-certgen
+            tag: v1.6.7
+            digest: ""
       name: controller
       enableAnnotationValidations: true
       image:
