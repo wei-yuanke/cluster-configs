@@ -60,7 +60,7 @@ spec:
   bootstrap:
     initdb:
       database: openwebui
-      owner: openwebui
+      owner: immich
       secret:
         name: immich-secret
   instances: 1
