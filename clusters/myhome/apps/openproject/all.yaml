@@ -29,6 +29,9 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    ingress:
+      enabled: true
+      ingressClassName: nginx
     hocuspocus:
       image:
         imagePullPolicy: "IfNotPresent"
