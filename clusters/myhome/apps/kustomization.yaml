@@ -28,3 +28,4 @@ resources:
   - plane
   - nginx-ingress
   - openproject
+  - jupyterhub
