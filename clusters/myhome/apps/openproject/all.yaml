@@ -29,6 +29,14 @@ spec:
         namespace: flux
       interval: 10m
   values:
+    hocuspocus:
+      image:
+        imagePullPolicy: "IfNotPresent"
+    dbInit:
+      image:
+        imagePullPolicy: "IfNotPresent"
+    image:
+      imagePullPolicy: "IfNotPresent"
     openproject:
       tmpVolumesStorageClassName: ceph-filesystem
     persistence:
