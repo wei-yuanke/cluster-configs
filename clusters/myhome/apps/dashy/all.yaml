@@ -57,6 +57,29 @@ spec:
     app.kubernetes.io/instance: dashy
     app.kubernetes.io/name: dashy
   type: LoadBalancer
+---
+apiVersion: twingate.com/v1beta
+kind: TwingateResource
+metadata:
+  name: myshare-dashy-lb
+  namespace: twingate
+spec:
+  name: myshare-dashy-lb
+  address: dashy-lb.myshare.svc.cluster.local
+  alias: myshare-dashy-lb.twingate
+---
+apiVersion: twingate.com/v1beta
+kind: TwingateResourceAccess
+metadata:
+  name: myshare-dashy-lb-access
+  namespace: twingate
+spec:
+  resourceRef:
+    name: myshare-dashy-lb
+    namespace: twingate
+  principalExternalRef:
+    type: group
+    name: Everyone
 # ---
 # apiVersion: v1
 # kind: Service
