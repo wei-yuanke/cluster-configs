@@ -29,3 +29,4 @@ resources:
   - nginx-ingress
   - openproject
   - jupyterhub
+  - kubeflow
