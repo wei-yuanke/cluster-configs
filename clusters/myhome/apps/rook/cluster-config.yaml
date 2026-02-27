@@ -17,16 +17,16 @@ spec:
       interval: 10m
   values:
     toolbox:
-      enabled: true  
+      enabled: true
     operatorNamespace: rook-ceph
     clusterName: rook-ceph
     monitoring:
       enabled: true
       metricsDisabled: false
-      createPrometheusRules: true    
+      createPrometheusRules: true
     cephClusterSpec:
       network:
-        provider: host    
+        provider: host
       crashCollector:
         disable: true
       mon:
@@ -46,21 +46,21 @@ spec:
         osd:
           requests:
             cpu: "10m"
-            memory: "50Mi"      
+            memory: "50Mi"
       storage:
         useAllNodes: false
         useAllDevices: false
-        nodes: 
+        nodes:
         - name: thinkpad
           devices:
-          - name: /dev/mapper/fedora_thinkpad-cephostd
+          - name: /dev/mapper/fedora-data
         - name: dell
           devices:
-          - name: /dev/sdb  
+          - name: /dev/sdb
           - name: /dev/sdc
         - name: new-acer
           devices:
-          - name: /dev/sda4         
+          - name: /dev/sda4
         - name: yo1
           devices:
           - name: /dev/nvme0n1p7
@@ -103,7 +103,7 @@ spec:
             csi.storage.k8s.io/controller-publish-secret-namespace: "{{ .Release.Namespace }}"
             csi.storage.k8s.io/node-stage-secret-name: rook-csi-cephfs-node
             csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
-            csi.storage.k8s.io/fstype: ext4          
+            csi.storage.k8s.io/fstype: ext4
     cephBlockPools:
       - name: ceph-blockpool
         spec:
@@ -121,7 +121,7 @@ spec:
           volumeBindingMode: "Immediate"
           mountOptions: []
           allowedTopologies: []
-          parameters:    
+          parameters:
             imageFormat: "2"
             imageFeatures: layering
             csi.storage.k8s.io/provisioner-secret-name: rook-csi-rbd-provisioner
@@ -133,4 +133,3 @@ spec:
             csi.storage.k8s.io/node-stage-secret-name: rook-csi-rbd-node
             csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
             csi.storage.k8s.io/fstype: ext4
-          
