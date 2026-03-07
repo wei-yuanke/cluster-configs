@@ -20,7 +20,7 @@ resources:
   #- openkruise
   - twingate
   - tailscale
-  - dify
+  #- dify
   - cloudshell
   - ttyd
   - docker-registry
