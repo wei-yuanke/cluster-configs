@@ -32,7 +32,7 @@ spec:
       interval: 10m
   values:
     image:
-      repository: twingate/kubernetes-operator  
+      repository: twingate/kubernetes-operator
     twingateOperator:
       network: "yunban"
       remoteNetworkId: "UmVtb3RlTmV0d29yazoyNTg2MTQ="
@@ -60,7 +60,7 @@ spec:
   hasStatusNotificationsEnabled: true
   image:
     repository: twingate/connector
-    tag: "1.67.0"    
+    tag: "1.67.0"
 ---
 apiVersion: twingate.com/v1beta
 kind: TwingateConnector
@@ -70,5 +70,5 @@ metadata:
 spec:
   hasStatusNotificationsEnabled: true
   image:
-    repository: twingate/connector
-    tag: "1.67.0"    
+    repository: docker.io/twingate/connector
+    tag: "1.67.0"
