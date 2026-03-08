@@ -5,7 +5,9 @@ metadata:
   name: immich
   namespace: flux
 spec:
-  url: https://github.com/immich-app/immich-charts.git
+  url: ssh://git@github.com/immich-app/immich-charts
+  secretRef:
+    name: my-app-git-ssh
   ref:
     tag: immich-0.10.3
   interval: 5m
@@ -38,7 +40,7 @@ spec:
               DB_USERNAME: immich
               DB_PASSWORD: immich
               DB_DATABASE_NAME: immich
-              IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'  
+              IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'
     immich:
       persistence:
         library:
@@ -52,7 +54,7 @@ spec:
               image:
                 repository: docker.m.daocloud.io/valkey/valkey
                 tag: 9.0-alpine@sha256:1be494495248d53e3558b198a1c704e6b559d5e99fe4c926e14a8ad24d76c6fa
-                pullPolicy: IfNotPresent      
+                pullPolicy: IfNotPresent
     machine-learning:
       enabled: true
       controllers:
@@ -72,7 +74,7 @@ spec:
           size: 10Gi
           type: persistentVolumeClaim
           accessMode: ReadWriteMany
-          storageClass: ceph-filesystem 
+          storageClass: ceph-filesystem
 ---
 apiVersion: v1
 kind: Service
