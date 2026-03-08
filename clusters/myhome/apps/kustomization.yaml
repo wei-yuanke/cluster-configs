@@ -27,6 +27,6 @@ resources:
   - searxng
   #- plane
   - nginx-ingress
-  - openproject
+  #- openproject
   - jupyterhub
   - kubeflow
