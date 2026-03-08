@@ -8,4 +8,6 @@ spec:
   ref:
     branch: main
   timeout: 60s
-  url: https://github.com/weiyuanke/cluster-configs.git
+  url: ssh://git@github.com:weiyuanke/cluster-configs.git
+  secretRef:
+    name: my-app-git-ssh
