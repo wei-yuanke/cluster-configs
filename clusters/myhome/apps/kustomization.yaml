@@ -21,7 +21,7 @@ resources:
   - twingate
   - tailscale
   #- dify
-  - cloudshell
+  #- cloudshell
   - ttyd
   #- docker-registry
   - searxng
