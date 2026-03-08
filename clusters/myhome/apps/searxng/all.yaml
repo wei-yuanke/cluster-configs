@@ -5,7 +5,9 @@ metadata:
   name: searxng
   namespace: flux
 spec:
-  url: https://github.com/searxng/searxng-helm-chart.git
+  url: ssh://git@github.com/searxng/searxng-helm-chart
+  secretRef:
+    name: my-app-git-ssh
   ref:
     branch: main
   interval: 5m
@@ -36,7 +38,7 @@ spec:
     searxng:
       config:
         use_default_settings: true
-        server:  
+        server:
           limiter: false
         search:
           formats:
@@ -58,7 +60,7 @@ spec:
         - name: duckduckgo
           disabled: true
         - name: wikipedia
-          disabled: true  
+          disabled: true
     image:
       repository: docker.m.daocloud.io/searxng/searxng
       tag: latest
