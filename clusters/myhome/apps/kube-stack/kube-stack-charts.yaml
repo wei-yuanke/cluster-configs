@@ -4,7 +4,9 @@ metadata:
   name: kube-stack-charts
   namespace: flux
 spec:
-  url: https://github.com/weiyuanke/kube-stack.git
+  url: ssh://git@github.com/weiyuanke/kube-stack
+  secretRef:
+    name: my-app-git-ssh
   ref:
     branch: master
   interval: 5m
