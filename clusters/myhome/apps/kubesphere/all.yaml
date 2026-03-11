@@ -14,23 +14,26 @@ spec:
   type: "oci"
   url: oci://hub.kubesphere.com.cn/kse
   interval: 5m
-# ---
-# apiVersion: helm.toolkit.fluxcd.io/v2
-# kind: HelmRelease
-# metadata:
-#   name: ks-core
-#   namespace: kubesphere-system
-# spec:
-#   interval: 10m
-#   chart:
-#     spec:
-#       chart: ks-core
-#       sourceRef:
-#         kind: HelmRepository
-#         name: ks
-#         namespace: flux
-#       interval: 10m
-#   values:
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ks-core
+  namespace: kubesphere-system
+spec:
+  interval: 10m
+  chart:
+    spec:
+      version: '1.2.3-20251118'
+      chart: ks-core
+      sourceRef:
+        kind: HelmRepository
+        name: ks
+        namespace: flux
+      interval: 10m
+  values:
+    extension:
+      imageRegistry: swr.cn-north-9.myhuaweicloud.com/ks
 #     image:
 #       repository: twingate/kubernetes-operator
 #     twingateOperator:
