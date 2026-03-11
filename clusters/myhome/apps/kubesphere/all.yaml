@@ -1,0 +1,74 @@
+# https://github.com/Twingate/kubernetes-operator/wiki/Getting-Started
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: twingate
+# ---
+# apiVersion: source.toolkit.fluxcd.io/v1
+# kind: HelmRepository
+# metadata:
+#   name: twingate
+#   namespace: flux
+# spec:
+#   type: "oci"
+#   url: oci://ghcr.io/twingate/helmcharts
+#   interval: 5m
+# ---
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: twop
+#   namespace: twingate
+# spec:
+#   interval: 10m
+#   chart:
+#     spec:
+#       chart: twingate-operator
+#       sourceRef:
+#         kind: HelmRepository
+#         name: twingate
+#         namespace: flux
+#       interval: 10m
+#   values:
+#     image:
+#       repository: twingate/kubernetes-operator
+#     twingateOperator:
+#       network: "yunban"
+#       remoteNetworkId: "UmVtb3RlTmV0d29yazoyNTg2MTQ="
+#       existingAPIKeySecret:
+#         name: tw-secret
+#         key: TWINGATE_API_KEY
+# ---
+# apiVersion: twingate.com/v1beta
+# kind: TwingateConnector
+# metadata:
+#   name: my-connector
+#   namespace: twingate
+# spec:
+#   hasStatusNotificationsEnabled: true
+#   image:
+#     repository: twingate/connector
+#     tag: "1.67.0"
+# ---
+# apiVersion: twingate.com/v1beta
+# kind: TwingateConnector
+# metadata:
+#   name: my-connector-2
+#   namespace: twingate
+# spec:
+#   hasStatusNotificationsEnabled: true
+#   image:
+#     repository: twingate/connector
+#     tag: "1.67.0"
+# ---
+# apiVersion: twingate.com/v1beta
+# kind: TwingateConnector
+# metadata:
+#   name: my-connector-3
+#   namespace: twingate
+# spec:
+#   hasStatusNotificationsEnabled: true
+#   image:
+#     repository: twingate/connector
+#     tag: "1.67.0"
