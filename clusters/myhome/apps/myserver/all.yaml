@@ -70,3 +70,19 @@ spec:
       port: 2222
       targetPort: 2222
       protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: os-server-tailscale
+  namespace: myserver
+spec:
+  ports:
+    - name: ssh
+      port: 2222
+      targetPort: 2222
+      protocol: TCP
+  selector:
+    app: openssh-server
+  type: LoadBalancer
+  loadBalancerClass: tailscale
