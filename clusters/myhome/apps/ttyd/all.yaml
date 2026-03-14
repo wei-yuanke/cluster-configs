@@ -50,7 +50,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: ttyd-credential
-              key: password        
+              key: password
         resources: {}
       dnsPolicy: ClusterFirst
       restartPolicy: Always
@@ -83,21 +83,21 @@ spec:
     app: ttyd
   type: LoadBalancer
 
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: ttyd-tailscale
-  namespace: ttyd
-spec:
-  ports:
-  - name: http
-    port: 10891
-    protocol: TCP
-  selector:
-    app: ttyd
-  type: LoadBalancer
-  loadBalancerClass: tailscale
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: ttyd-tailscale
+#   namespace: ttyd
+# spec:
+#   ports:
+#   - name: http
+#     port: 10891
+#     protocol: TCP
+#   selector:
+#     app: ttyd
+#   type: LoadBalancer
+#   loadBalancerClass: tailscale
 
 # ---
 # apiVersion: networking.k8s.io/v1
@@ -117,5 +117,3 @@ spec:
 #   tls:
 #   - hosts:
 #     - ttyd-ingress
-
-
