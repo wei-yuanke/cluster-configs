@@ -28,10 +28,7 @@ spec:
         name: fluid
         namespace: flux
   interval: 10m
-  values:
-    imagePrefix: &defaultImagePrefix registry.aliyuncs.com/fluid
-    csi:
-      enabled: false
+  values: {}
   postRenderers:
     - kustomize:
         patches:
