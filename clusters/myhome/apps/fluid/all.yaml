@@ -28,7 +28,9 @@ spec:
         name: fluid
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    csi:
+      enabled: false
   postRenderers:
     - kustomize:
         patches:
