@@ -29,3 +29,12 @@ spec:
         namespace: flux
   interval: 10m
   values: {}
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: DaemonSet
+              name: csi-nodeplugin-fluid
+            patch: |
+              - op: remove
+                path: /spec/template/spec/containers/1/imagePullPolicy
