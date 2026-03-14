@@ -28,13 +28,20 @@ spec:
         name: fluid
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    imagePrefix: registry.aliyuncs.com/fluid
   postRenderers:
     - kustomize:
-        patches:
-          - target:
-              kind: DaemonSet
+        patchesStrategicMerge:
+          - |
+            apiVersion: apps/v1
+            kind: DaemonSet
+            metadata:
               name: csi-nodeplugin-fluid
-            patch: |
-              - op: remove
-                path: /spec/template/spec/containers/1/imagePullPolicy
+              namespace: fluid-system
+            spec:
+              template:
+                spec:
+                  containers:
+                    - name: plugins
+                      imagePullPolicy: IfNotPresent
