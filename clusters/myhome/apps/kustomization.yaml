@@ -29,6 +29,6 @@ resources:
   - nginx-ingress
   #- openproject
   #- jupyterhub
-  - kubeflow
-  - kubesphere
+  #- kubeflow
+  #- kubesphere
   - myserver
