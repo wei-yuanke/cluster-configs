@@ -1,0 +1,37 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: fluid
+  namespace: flux
+spec:
+  interval: 10m
+  url: https://fluid-cloudnative.github.io/charts
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fluid
+# ---
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: tailop
+#   namespace: tailscale
+# spec:
+#   chart:
+#     spec:
+#       chart: tailscale-operator
+#       sourceRef:
+#         kind: HelmRepository
+#         name: tailscale
+#         namespace: flux
+#   interval: 10m
+#   values:
+#     proxyConfig:
+#       image:
+#         repository: ghcr.io/tailscale/tailscale
+#     operatorConfig:
+#       image:
+#         repository: ghcr.io/tailscale/k8s-operator
+#         pullPolicy: IfNotPresent
