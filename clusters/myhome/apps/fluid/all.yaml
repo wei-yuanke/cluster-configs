@@ -28,4 +28,4 @@ spec:
         namespace: flux
   interval: 10m
   values:
-    imagePrefix: registry.aliyuncs.com/fluid
+    imagePrefix: &defaultImagePrefix registry.aliyuncs.com/fluid
