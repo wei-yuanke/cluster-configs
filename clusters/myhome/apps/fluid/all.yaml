@@ -21,7 +21,7 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./charts/fluid-1.0.8.tar.gz
+      chart: ./charts/fluid-1.0.8.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
