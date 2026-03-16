@@ -18,4 +18,12 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   interval: 10m
-  values: {}
+  values:
+    opencost:
+      prometheus:
+        internal:
+          enabled: true
+          serviceName: prom-kube-prometheus-stack-prometheus
+          namespaceName: monitor
+          port: 9090
+          
