@@ -34,3 +34,4 @@ resources:
   - myserver
   - fluid
   - opencost
+  - metrics-server
