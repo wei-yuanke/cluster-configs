@@ -1,0 +1,214 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kuboard
+---
+# 1. ConfigMap - 数据库初始化脚本
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kuboard-db-init
+  namespace: kuboard
+data:
+  create_db.sql: |
+    CREATE DATABASE kuboard DEFAULT CHARACTER SET = 'utf8mb4' DEFAULT COLLATE = 'utf8mb4_unicode_ci';
+    create user 'kuboard'@'%' identified by 'kuboardpwd';
+    grant all privileges on kuboard.* to 'kuboard'@'%';
+    FLUSH PRIVILEGES;
+
+---
+# 2. Secret - 数据库密码
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kuboard-db-secret
+  namespace: kuboard
+type: Opaque
+stringData:
+  root-password: kuboardpwd
+  user-password: kuboardpwd
+
+---
+# 3. PersistentVolumeClaim - MariaDB 数据存储
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kuboard-mariadb-data
+  namespace: kuboard
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+
+---
+# 4. PersistentVolumeClaim - Kuboard 日志存储
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kuboard-logs
+  namespace: kuboard
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+
+---
+# 5. Deployment - MariaDB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuboard-db
+  namespace: kuboard
+  labels:
+    app: kuboard-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kuboard-db
+  template:
+    metadata:
+      labels:
+        app: kuboard-db
+    spec:
+      containers:
+        - name: mariadb
+          image: swr.cn-east-2.myhuaweicloud.com/kuboard/mariadb:11.3.2-jammy
+          ports:
+            - containerPort: 3306
+              name: mysql
+          env:
+            - name: MARIADB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kuboard-db-secret
+                  key: root-password
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kuboard-db-secret
+                  key: root-password
+            - name: TZ
+              value: "Asia/Shanghai"
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: init-scripts
+              mountPath: /docker-entrypoint-initdb.d
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: kuboard-mariadb-data
+        - name: init-scripts
+          configMap:
+            name: kuboard-db-init
+            defaultMode: 0777
+
+---
+# 6. Service - MariaDB
+apiVersion: v1
+kind: Service
+metadata:
+  name: kuboard-db
+  namespace: kuboard
+spec:
+  selector:
+    app: kuboard-db
+  ports:
+    - port: 3306
+      targetPort: 3306
+      name: mysql
+  type: ClusterIP
+
+---
+# 7. Deployment - Kuboard
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuboard
+  namespace: kuboard
+  labels:
+    app: kuboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kuboard
+  template:
+    metadata:
+      labels:
+        app: kuboard
+    spec:
+      containers:
+        - name: kuboard
+          image: swr.cn-east-2.myhuaweicloud.com/kuboard/kuboard:v4
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: DB_DRIVER
+              value: "org.mariadb.jdbc.Driver"
+            - name: DB_URL
+              value: "jdbc:mariadb://kuboard-db:3306/kuboard?serverTimezone=Asia/Shanghai"
+            - name: DB_USERNAME
+              value: "kuboard"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kuboard-db-secret
+                  key: user-password
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: logs
+          persistentVolumeClaim:
+            claimName: kuboard-logs
+
+---
+# 8. Service - Kuboard (NodePort 或改为 LoadBalancer/Ingress)
+apiVersion: v1
+kind: Service
+metadata:
+  name: kuboard
+  namespace: kuboard
+spec:
+  selector:
+    app: kuboard
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  type: LoadBalancer
+
