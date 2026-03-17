@@ -62,7 +62,7 @@ spec:
   endpoints:
   - interval: 30s
     path: /metrics
-    port: 9003
+    port: http
     scrapeTimeout: 10s
   namespaceSelector:
     matchNames:
