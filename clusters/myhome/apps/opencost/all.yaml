@@ -50,3 +50,24 @@ spec:
     app.kubernetes.io/instance: oc
     app.kubernetes.io/name: opencost
   type: LoadBalancer
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    release: prom
+  name: oc-opencost-metrics
+  namespace: opencost
+spec:
+  endpoints:
+  - interval: 30s
+    path: /metrics
+    port: 9003
+    scrapeTimeout: 10s
+  namespaceSelector:
+    matchNames:
+    - opencost
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: oc
+      app.kubernetes.io/name: opencost
