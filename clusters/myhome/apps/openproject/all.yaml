@@ -4,30 +4,20 @@ kind: Namespace
 metadata:
   name: openproject
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: openproject
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://charts.openproject.org
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: op
   namespace: openproject
-spec:         
+spec:
   interval: 10m
   chart:
     spec:
-      chart: openproject
+      chart: ./charts/openproject-13.4.1.tgz
       sourceRef:
-        kind: HelmRepository
-        name: openproject
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     ingress:
       enabled: true
