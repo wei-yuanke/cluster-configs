@@ -32,7 +32,7 @@ resources:
   #- kubeflow
   #- kubesphere
   - myserver
-  - fluid
-  - opencost
-  - metrics-server
-  - kuboard
+  #- fluid
+  #- opencost
+  #- metrics-server
+  #- kuboard
