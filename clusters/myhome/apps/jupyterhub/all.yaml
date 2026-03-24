@@ -4,28 +4,18 @@ kind: Namespace
 metadata:
   name: jupyterhub
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: jupyterhub
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://hub.jupyter.org/helm-chart/
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: jh
   namespace: jupyterhub
-spec:         
+spec:
   interval: 10m
   chart:
     spec:
-      chart: jupyterhub
+      chart: ./charts/jupyterhub-4.3.2.tgz
       sourceRef:
-        kind: HelmRepository
-        name: jupyterhub
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values: {}

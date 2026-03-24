@@ -28,7 +28,7 @@ resources:
   #- plane
   - nginx-ingress
   - openproject
-  #- jupyterhub
+  - jupyterhub
   #- kubeflow
   #- kubesphere
   - myserver
