@@ -35,6 +35,19 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    providers:
+      default: ollama
+      openAI:
+        provider: OpenAI
+        model: "gpt-4.1-mini"
+        apiKeySecretRef: kagent-openai
+        apiKeySecretKey: OPENAI_API_KEY
+        # apiKey: ""
+      ollama:
+        provider: Ollama
+        model: "qwen3:30b"
+        config:
+          host: 192.168.3.98:11434
     agents:
       k8s-agent:
         enabled: false
