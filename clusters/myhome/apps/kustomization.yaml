@@ -27,8 +27,8 @@ resources:
   - searxng
   #- plane
   - nginx-ingress
-  - openproject
-  - jupyterhub
+  #- openproject
+  #- jupyterhub
   #- kubeflow
   #- kubesphere
   - myserver
