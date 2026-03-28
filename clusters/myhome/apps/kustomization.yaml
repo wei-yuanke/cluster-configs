@@ -8,7 +8,7 @@ resources:
   #- nginx
   - rook
   - cert-manager
-  - rocm-operator
+  #- rocm-operator
   - samba
   #- kagent
   - prometheus-community
