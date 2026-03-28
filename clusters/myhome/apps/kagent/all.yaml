@@ -47,7 +47,7 @@ spec:
         provider: Ollama
         model: "qwen3:30b"
         config:
-          host: 192.168.3.98:11434
+          host: http://192.168.3.98:11434
     agents:
       k8s-agent:
         enabled: false
