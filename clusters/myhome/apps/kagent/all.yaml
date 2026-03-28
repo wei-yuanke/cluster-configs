@@ -12,11 +12,10 @@ metadata:
 spec:
   chart:
     spec:
-      chart: kagent-crds
-      version: '0.7.8'
+      chart: ./charts/kagent-crds-0.7.8.tgz
       sourceRef:
-        kind: HelmRepository
-        name: kagent
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
   interval: 10m
   values: {}
