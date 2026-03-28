@@ -26,16 +26,14 @@ metadata:
   name: kagent
   namespace: kagent
 spec:
-  interval: 10m
   chart:
     spec:
-      chart: kagent
-      version: '0.7.8'
+      chart: ./charts/kagent-0.7.8.tgz
       sourceRef:
-        kind: HelmRepository
-        name: kagent
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
+  interval: 10m
   values:
     agents:
       k8s-agent:
