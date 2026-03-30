@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: minio-repo
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://operator.min.io/
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -17,12 +8,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: operator
+      chart: ./charts/operator-7.1.1.tgz
       sourceRef:
-        kind: HelmRepository
-        name: minio-repo
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     operator:
       replicaCount: 1
