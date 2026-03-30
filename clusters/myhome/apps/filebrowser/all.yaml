@@ -8,12 +8,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: filebrowser
+      chart: ./charts/filebrowser-0.1.2.tgz
       sourceRef:
-        kind: HelmRepository
-        name: selfhosted-helmcharts
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     volumes:
       - name: shared-data
