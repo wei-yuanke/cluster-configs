@@ -23,12 +23,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: dashy
+      chart: ./charts/dashy-1.0.0.tgz
       sourceRef:
-        kind: HelmRepository
-        name: selfhosted-helmcharts
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     volumes:
       - name: config
