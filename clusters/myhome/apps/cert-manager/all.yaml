@@ -13,11 +13,10 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: cert-manager
-      version: "v1.15.1"
+      chart: ./charts/cert-manager-v1.15.1.tgz
       sourceRef:
-        kind: HelmRepository
-        name: jetstack
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
       interval: 10m
   values:
