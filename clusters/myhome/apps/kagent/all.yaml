@@ -121,3 +121,20 @@ spec:
     app.kubernetes.io/instance: kagent
     app.kubernetes.io/name: kagent-tools
   type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kagent-controller-lb
+  namespace: kagent
+spec:
+  ports:
+  - name: controller
+    port: 8083
+    protocol: TCP
+    targetPort: 8083
+  selector:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: kagent
+    app.kubernetes.io/name: kagent
+  type: LoadBalancer
