@@ -87,6 +87,24 @@ spec:
     app.kubernetes.io/name: kagent
   type: LoadBalancer
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kagent-ui-tailscale
+  namespace: kagent
+spec:
+  ports:
+  - name: ui
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/component: ui
+    app.kubernetes.io/instance: kagent
+    app.kubernetes.io/name: kagent
+  type: LoadBalancer
+  loadBalancerClass: tailscale
+---
 # 为kagent-tools配置一个nodeport
 apiVersion: v1
 kind: Service
