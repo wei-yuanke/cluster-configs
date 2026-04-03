@@ -8,18 +8,16 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: nginx
-      version: '13.2.23'
+      chart: ./charts/nginx-13.2.23.tgz
       sourceRef:
-        kind: HelmRepository
-        name: bitnami
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     podSecurityContext:
       enabled: true
       fsGroup: 1000
-      fsGroupChangePolicy: Always  
+      fsGroupChangePolicy: Always
     extraVolumes:
     - name: shared-data
       persistentVolumeClaim:
@@ -37,4 +35,4 @@ spec:
         allowInsecureImages: true
     image:
       repository: "library/nginx"
-      tag: 1.25.3      
+      tag: 1.25.3

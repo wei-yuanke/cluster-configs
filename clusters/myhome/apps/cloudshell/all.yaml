@@ -4,15 +4,6 @@ kind: Namespace
 metadata:
   name: cloudshell
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: cloudshell
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://cloudtty.github.io/cloudtty
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -22,12 +13,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: cloudtty
+      chart: ./charts/cloudtty-0.8.9.tgz
       sourceRef:
-        kind: HelmRepository
-        name: cloudshell
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values: {}
 # ---
 # apiVersion: cloudshell.cloudtty.io/v1alpha1
