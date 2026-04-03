@@ -4,15 +4,6 @@ kind: Namespace
 metadata:
   name: nginx-ingress
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: nginx-ingress
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://kubernetes.github.io/ingress-nginx
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -22,12 +13,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: ingress-nginx
+      chart: ./charts/ingress-nginx-4.14.3.tgz
       sourceRef:
-        kind: HelmRepository
-        name: nginx-ingress
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     controller:
       admissionWebhooks:
@@ -43,7 +33,7 @@ spec:
       image:
         tag: "v1.14.3"
         digest: ""
-        digestChroot: "" 
+        digestChroot: ""
 ---
 apiVersion: v1
 kind: Service
@@ -67,7 +57,4 @@ spec:
     app.kubernetes.io/instance: ni
     app.kubernetes.io/name: ingress-nginx
   type: LoadBalancer
-  loadBalancerClass: tailscale  
-
-
-  
+  loadBalancerClass: tailscale
