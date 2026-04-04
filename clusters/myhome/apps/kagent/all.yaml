@@ -12,7 +12,7 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./charts/kagent-crds-0.7.8.tgz
+      chart: ./charts/kagent-crds-0.8.4.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
@@ -28,7 +28,7 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./charts/kagent-0.7.8.tgz
+      chart: ./charts/kagent-0.8.4.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
