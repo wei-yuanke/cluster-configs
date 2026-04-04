@@ -57,7 +57,7 @@
 | [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ✅ |
 | [dashy](./clusters/myhome/apps/dashy/) | 导航仪表板 | ✅ |
 | [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ✅ |
-| [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ✅ |
+| [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
 | [ttyd](./clusters/myhome/apps/ttyd/) | Web 终端 | ✅ |
 | [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
 
