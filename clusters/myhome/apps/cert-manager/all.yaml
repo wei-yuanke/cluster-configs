@@ -22,3 +22,9 @@ spec:
   values:
     crds:
       enabled: true
+    controller:
+      extraArgs:
+        - --leader-elect=false
+    cainjector:
+      extraArgs:
+        - --leader-elect=false
