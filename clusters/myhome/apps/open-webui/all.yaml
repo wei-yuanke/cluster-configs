@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: openwebui
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://helm.openwebui.com/
----
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -19,15 +10,14 @@ metadata:
   name: openwebui
   namespace: ai
 spec:
-  interval: 10m
   chart:
     spec:
-      chart: open-webui
+      chart: ./charts/open-webui-13.0.1.tgz
       sourceRef:
-        kind: HelmRepository
-        name: openwebui
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
+  interval: 10m
   values:
     databaseUrl: "postgresql://immich:immich@openwebui-rw.cnpg.svc:5432/openwebui"
     ollamaUrls:
