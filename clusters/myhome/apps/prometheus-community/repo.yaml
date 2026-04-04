@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: prom-commu
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://prometheus-community.github.io/helm-charts
----
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -21,10 +12,10 @@ metadata:
 spec:
   chart:
     spec:
-      chart: kube-prometheus-stack
+      chart: ./charts/kube-prometheus-stack-75.10.0.tgz
       sourceRef:
-        kind: HelmRepository
-        name: prom-commu
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
   interval: 10m
   values:
