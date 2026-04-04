@@ -29,6 +29,11 @@ spec:
       repository: docker.m.daocloud.io/rook/ceph
     csi:
       provisionerReplicas: 1
+      csiOperatorValues:
+        controllerManager:
+          manager:
+            args:
+            - --leader-elect=false
       csiCephFSPluginResource: |
         - name : driver-registrar
           resource:
@@ -45,7 +50,7 @@ spec:
         - name : liveness-prometheus
           resource:
             limits:
-              memory: 256Mi    
+              memory: 256Mi
       csiCephFSProvisionerResource: |
         - name : csi-provisioner
           resource:
@@ -82,7 +87,7 @@ spec:
             requests:
               memory: 10Mi
             limits:
-              memory: 256Mi    
+              memory: 256Mi
       csiRBDPluginResource: |
         - name : driver-registrar
           resource:
@@ -101,7 +106,7 @@ spec:
             requests:
               memory: 10Mi
             limits:
-              memory: 256Mi    
+              memory: 256Mi
       csiRBDProvisionerResource: |
         - name : csi-provisioner
           resource:
@@ -140,6 +145,6 @@ spec:
         - name : liveness-prometheus
           resource:
             requests:
-              memory: 10Mi      
+              memory: 10Mi
             limits:
-              memory: 256Mi      
+              memory: 256Mi
