@@ -35,6 +35,13 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    controller:
+      extraArgs:
+        - --leader-elect=false
+    kmcp:
+      controller:
+        leaderElection:
+          enabled: false
     providers:
       default: ollama
       openAI:
