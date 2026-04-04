@@ -10,7 +10,7 @@ resources:
   - cert-manager
   #- rocm-operator
   - samba
-  - kagent
+  #- kagent
   - prometheus-community
   - immich
   - cnpg
