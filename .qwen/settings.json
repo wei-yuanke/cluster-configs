@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(helm *)",
+      "Bash(python3 *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git pull *)",
+      "Bash(git branch *)"
+    ]
+  },
+  "$version": 3
+}
