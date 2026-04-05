@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - cluster-configs-repo.yaml
   - helm-repo.yaml
-  - kube-stack
+  #- kube-stack
   - metallb
   #- nginx
   - rook
