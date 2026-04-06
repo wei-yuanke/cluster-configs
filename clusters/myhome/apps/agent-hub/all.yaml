@@ -22,3 +22,19 @@ spec:
     kagent:
       baseUrl: "http://192.168.3.211:8083"
       userId: "admin@kagent.dev"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-hub-lb
+  namespace: agent-hub
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app.kubernetes.io/name: agent-hub
+    app.kubernetes.io/instance: agent-hub
+  type: LoadBalancer
