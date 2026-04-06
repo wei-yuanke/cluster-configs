@@ -11,7 +11,7 @@ resources:
   #- rocm-operator
   - samba
   - kagent
-  #- agent-hub
+  - agent-hub
   - prometheus-community
   - immich
   - cnpg
