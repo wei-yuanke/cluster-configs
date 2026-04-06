@@ -43,12 +43,14 @@ spec:
         leaderElection:
           enabled: false
     providers:
-      default: ollama
+      default: openAI
       openAI:
         provider: OpenAI
-        model: "gpt-4.1-mini"
+        model: "kimi-k2.5"
         apiKeySecretRef: kagent-openai
         apiKeySecretKey: OPENAI_API_KEY
+        config:
+          host: https://api.moonshot.cn/v1
         # apiKey: ""
       ollama:
         provider: Ollama
