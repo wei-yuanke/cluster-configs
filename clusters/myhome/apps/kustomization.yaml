@@ -23,7 +23,7 @@ resources:
   #- dify
   #- cloudshell
   - ttyd
-  #- docker-registry
+  - docker-registry
   #- searxng
   #- plane
   - nginx-ingress
