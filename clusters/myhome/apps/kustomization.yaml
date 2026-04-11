@@ -34,6 +34,6 @@ resources:
   #- kubesphere
   - myserver
   #- fluid
-  #- opencost
+  - opencost
   #- metrics-server
   #- kuboard
