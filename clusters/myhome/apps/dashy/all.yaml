@@ -37,7 +37,7 @@ spec:
       - mountPath: /app/user-data
         name: config
     image:
-      repository: docker.m.daocloud.io/lissy93/dashy
+      repository: docker.1panel.live/lissy93/dashy
     static:
       enabled: false
 ---
