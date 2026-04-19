@@ -23,7 +23,7 @@ resources:
   - tailscale
   #- dify
   #- cloudshell
-  - ttyd
+  #- ttyd
   - docker-registry
   #- searxng
   #- plane
@@ -32,8 +32,8 @@ resources:
   #- jupyterhub
   #- kubeflow
   #- kubesphere
-  - myserver
+  #- myserver
   #- fluid
-  - opencost
+  #- opencost
   #- metrics-server
   #- kuboard
