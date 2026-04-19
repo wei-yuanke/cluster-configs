@@ -3,20 +3,20 @@ kind: Kustomization
 resources:
   - cluster-configs-repo.yaml
   - helm-repo.yaml
-  #- kube-stack
   - metallb
-  #- nginx
+  - samba
+  - dashy
+  - immich
+  - cnpg
   - rook
   - cert-manager
+  #- kube-stack
+  #- nginx
   #- rocm-operator
-  - samba
   #- kagent
   #- agent-hub
   - prometheus-community
-  - immich
-  - cnpg
   - open-webui
-  - dashy
   #- filebrowser
   #- openkruise
   - twingate
