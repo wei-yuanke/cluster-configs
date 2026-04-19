@@ -10,6 +10,7 @@ resources:
   - cnpg
   - rook
   - cert-manager
+  - nginx-ingress
   #- kube-stack
   #- nginx
   #- rocm-operator
@@ -24,10 +25,9 @@ resources:
   #- dify
   #- cloudshell
   #- ttyd
-  - docker-registry
+  #- docker-registry
   #- searxng
   #- plane
-  - nginx-ingress
   #- openproject
   #- jupyterhub
   #- kubeflow
