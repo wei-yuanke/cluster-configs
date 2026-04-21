@@ -18,4 +18,6 @@ spec:
         kind: GitRepository
         name: cluster-configs-repo
         namespace: flux
-  values: {}
+  values:
+    apiServer:
+      enabled: false
