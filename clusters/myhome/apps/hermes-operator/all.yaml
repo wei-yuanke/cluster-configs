@@ -42,7 +42,7 @@ spec:
   # Optional: config.yaml content - will be written to /opt/data/config.yaml
   configYaml: |
     model:
-      default: ollama
+      default: qwen3.6:35b
       provider: custom
       base_url: http://192.168.3.98:11434/v1
       api_key: sk-dbf9
