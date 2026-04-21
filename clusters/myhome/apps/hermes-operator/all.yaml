@@ -21,3 +21,33 @@ spec:
   values:
     apiServer:
       enabled: false
+---
+apiVersion: core.hermes.io/v1
+kind: HermesAgent
+metadata:
+  name: my-hermes-agent
+  namespace: hermes-operator
+spec:
+  # Optional: gateway port (defaults to 8642)
+  gatewayPort: 8642
+  # Optional: dashboard port (defaults to 9119)
+  dashboardPort: 9119
+  storageClassName: ceph-filesystem
+  webUIPort: 80
+  webUIApiKey: your-secret-key-here
+  env: |
+    API_SERVER_ENABLED=true
+    API_SERVER_HOST=0.0.0.0
+    API_SERVER_KEY=your-secret-key-here
+  # Optional: config.yaml content - will be written to /opt/data/config.yaml
+  configYaml: |
+    model:
+      default: ollama
+      provider: custom
+      base_url: https://192.168.3.98:11434/v1
+      api_key: sk-dbf9
+    custom_providers:
+    - name: Api.moonshot.cn
+      base_url: https://192.168.3.98:11434/v1
+      api_key: sk-dbf9
+      model: qwen3.6:35b
