@@ -1,0 +1,21 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hermes-operator
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ho
+  namespace: hermes-operator
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ./charts/hermes-operator-0.2.0.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-configs-repo
+        namespace: flux
+  values: {}
