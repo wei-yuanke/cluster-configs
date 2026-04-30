@@ -23,7 +23,7 @@ resources:
   - twingate
   - tailscale
   - hami
-  - voidllm
+  #- voidllm
   #- dify
   #- cloudshell
   #- ttyd
