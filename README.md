@@ -19,7 +19,7 @@
 └── clusters/myhome/apps/      # 应用部署配置
     ├── kustomization.yaml     # 应用开关控制（通过注释启用/禁用）
     ├── cluster-configs-repo.yaml  # Git 仓库源配置
-    ├── helm-repo.yaml         # Helm 仓库配置
+    #- helm-repo.yaml          # Helm 仓库配置（已移除所有未使用的仓库）
     └── [应用名称]/            # 各应用配置目录
 ```
 
@@ -39,6 +39,7 @@
 | [metallb](./clusters/myhome/apps/metallb/) | LoadBalancer 服务 | ✅ |
 | [nginx-ingress](./clusters/myhome/apps/nginx-ingress/) | Ingress 控制器 | ✅ |
 | [rook](./clusters/myhome/apps/rook/) | Ceph 分布式存储 (RBD/CephFS) | ✅ |
+| [hami](./clusters/myhome/apps/hami/) | GPU 设备调度与虚拟化 | ✅ |
 | [kube-stack](./clusters/myhome/apps/kube-stack/) | kube-prometheus-stack 监控 | ✅ |
 
 ### 平台与中间件

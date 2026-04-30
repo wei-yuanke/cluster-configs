@@ -1,0 +1,30 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hami-system
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: hami
+  namespace: hami-system
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ./charts/hami-2.8.1.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-configs-repo
+        namespace: flux
+  values:
+    scheduler:
+      enabled: true
+      failureThreshold: 5
+    devicePlugin:
+      enabled: true
+      arg:
+        - --enable-mgpu=false
+        - --enable-share=true
+        - --device-protocol-version=v1

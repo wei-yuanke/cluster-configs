@@ -22,6 +22,7 @@ resources:
   #- openkruise
   - twingate
   - tailscale
+  - hami
   #- dify
   #- cloudshell
   #- ttyd
