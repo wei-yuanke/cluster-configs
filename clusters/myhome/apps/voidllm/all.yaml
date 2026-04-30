@@ -13,7 +13,7 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: ./charts/voidllm-0.0.17.tgz
+      chart: ./charts/voidllm-0.0.16.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
