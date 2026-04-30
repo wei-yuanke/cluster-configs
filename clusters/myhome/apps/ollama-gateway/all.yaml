@@ -22,6 +22,7 @@ spec:
       containers:
       - name: ollama-gateway
         image: mountainpass/ollama-gateway:docker-1.20260420.5335a9a6
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 11434
           name: http
