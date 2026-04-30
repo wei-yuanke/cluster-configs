@@ -8,10 +8,10 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: metallb
+      chart: ./charts/metallb-0.15.3.tgz
       sourceRef:
-        kind: HelmRepository
-        name: metallb-repo
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
       interval: 10m
   values: {}
