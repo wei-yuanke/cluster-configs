@@ -24,6 +24,7 @@ resources:
   - tailscale
   - hami
   #- voidllm
+  - ollama-gateway
   #- dify
   #- cloudshell
   #- ttyd
