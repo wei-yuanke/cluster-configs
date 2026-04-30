@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: rook-repo
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://charts.rook.io/release
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -17,13 +8,11 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: rook-ceph
-      version: "v1.18.8"
+      chart: ./charts/rook-ceph-v1.18.8.tgz
       sourceRef:
-        kind: HelmRepository
-        name: rook-repo
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-      interval: 10m
   values:
     image:
       repository: docker.m.daocloud.io/rook/ceph
@@ -35,114 +24,114 @@ spec:
             args:
             - --leader-elect=false
       csiCephFSPluginResource: |
-        - name : driver-registrar
+        - name: driver-registrar
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-cephfsplugin
+        - name: csi-cephfsplugin
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 1Gi
-        - name : liveness-prometheus
+        - name: liveness-prometheus
           resource:
             limits:
               memory: 256Mi
       csiCephFSProvisionerResource: |
-        - name : csi-provisioner
+        - name: csi-provisioner
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-resizer
+        - name: csi-resizer
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-attacher
+        - name: csi-attacher
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-snapshotter
+        - name: csi-snapshotter
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-cephfsplugin
+        - name: csi-cephfsplugin
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 1Gi
-        - name : liveness-prometheus
+        - name: liveness-prometheus
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
       csiRBDPluginResource: |
-        - name : driver-registrar
+        - name: driver-registrar
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-rbdplugin
+        - name: csi-rbdplugin
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 1Gi
-        - name : liveness-prometheus
+        - name: liveness-prometheus
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
       csiRBDProvisionerResource: |
-        - name : csi-provisioner
+        - name: csi-provisioner
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-resizer
+        - name: csi-resizer
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-attacher
+        - name: csi-attacher
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-snapshotter
+        - name: csi-snapshotter
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 256Mi
-        - name : csi-rbdplugin
+        - name: csi-rbdplugin
           resource:
             requests:
               memory: 10Mi
             limits:
               memory: 1Gi
-        - name : csi-omap-generator
+        - name: csi-omap-generator
           resource:
             limits:
               memory: 1Gi
-        - name : liveness-prometheus
+        - name: liveness-prometheus
           resource:
             requests:
               memory: 10Mi
