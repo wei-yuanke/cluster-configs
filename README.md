@@ -56,6 +56,7 @@
 |------|------|------|
 | [immich](./clusters/myhome/apps/immich/) | 照片/视频管理 | ✅ |
 | [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ✅ |
+| [voidllm](./clusters/myhome/apps/voidllm/) | LLM 代理网关 | ✅ |
 | [dashy](./clusters/myhome/apps/dashy/) | 导航仪表板 | ✅ |
 | [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ✅ |
 | [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
