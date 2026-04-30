@@ -25,7 +25,7 @@ data:
       headers:
         Access-Control-Allow-Origin: ['*', 'http://192.168.3.213']
         Access-Control-Allow-Headers: ['Accept', 'Cache-Control']
-        Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS'] # Optional        
+        Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS']
         X-Content-Type-Options: [nosniff]
     health:
       storagedriver:
@@ -51,7 +51,7 @@ spec:
         app: docker-registry
     spec:
       nodeSelector:
-        kubernetes.io/hostname: old-pro  # 使用 nodeSelector 调度到指定节点
+        kubernetes.io/hostname: old-pro
       containers:
       - name: registry
         image: docker.m.daocloud.io/library/registry:2
@@ -62,11 +62,11 @@ spec:
         - name: registry-storage
           mountPath: /var/lib/registry
         - name: registry-config
-          mountPath: /etc/docker/registry          
+          mountPath: /etc/docker/registry
       volumes:
       - name: registry-config
         configMap:
-          name: docker-registry-config        
+          name: docker-registry-config
       - name: registry-storage
         hostPath:
           path: /localdisk/docker-registry
@@ -100,32 +100,25 @@ spec:
     protocol: TCP
   type: LoadBalancer
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: joxit
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://helm.joxit.dev
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: ui
   namespace: docker-registry
 spec:
+  interval: 10m
   chart:
     spec:
-      chart: docker-registry-ui
+      chart: ./charts/docker-registry-ui-1.1.4.tgz
       sourceRef:
-        kind: HelmRepository
-        name: joxit
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
-  interval: 10m
   values:
     ui:
       dockerRegistryUrl: "http://docker-registry:5000"
-      image: docker.m.daocloud.io/joxit/docker-registry-ui:2.5.2
+      image:
+        repository: docker.m.daocloud.io/joxit/docker-registry-ui
+        tag: 2.5.2
       service:
         type: LoadBalancer
