@@ -19,8 +19,6 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
-    service:
-      type: LoadBalancer
     secret:
       adminKey: "hFhOHzC+CcmtbqkNhdu6GSHyUArfcy+6tv9VLM4WzTE="
       encryptionKey: "kqN0EyTsPND9nKvfW8VeH5VmDjGcPoyrxsrT8lYO6Fk="
