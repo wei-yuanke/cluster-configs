@@ -1,13 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: cnpg
-  namespace: flux
-spec:
-  interval: 10m
-  url: https://cloudnative-pg.github.io/charts
----
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -32,11 +23,10 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: cloudnative-pg
-      version: '0.27.0'
+      chart: ./charts/cloudnative-pg-0.27.0.tgz
       sourceRef:
-        kind: HelmRepository
-        name: cnpg
+        kind: GitRepository
+        name: cluster-configs-repo
         namespace: flux
       interval: 10m
   values:
