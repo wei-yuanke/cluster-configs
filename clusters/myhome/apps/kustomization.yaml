@@ -36,6 +36,7 @@ resources:
   #- kubeflow
   #- kubesphere
   - myserver
+  - nexusgate
   #- fluid
   #- opencost
   #- metrics-server
