@@ -35,4 +35,6 @@ metadata:
 spec:
   replicas: 2
   hostnamePrefix: ts-pod-cidrs
-  exitNode: true
+  subnetRouter:
+    advertiseRoutes:
+      - "192.168.3.0/24"
