@@ -57,6 +57,15 @@ spec:
           emptyDir: {}
 ---
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openssh-keys
+  namespace: myserver
+data:
+  keys.pub: |
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAORCYV8lsACvHRV1tge0vIhd8KLDrsQXOrkilI8BChM weiyuanke@weiyuankes-MacBook-Pro-Lj.local
+---
+apiVersion: v1
 kind: Service
 metadata:
   name: os-server
