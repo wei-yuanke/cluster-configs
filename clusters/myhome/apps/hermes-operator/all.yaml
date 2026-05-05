@@ -44,10 +44,10 @@ spec:
     model:
       default: qwen3.6:35b
       provider: custom
-      base_url: http://192.168.3.98:11434/v1
-      api_key: sk-dbf9
+      base_url: http://192.168.3.207:3000/v1
+      api_key: sk-ef1f903621fb1b6d83e1f0996d8f2f13
     custom_providers:
     - name: Api.moonshot.cn
-      base_url: http://192.168.3.98:11434/v1
-      api_key: sk-dbf9
+      base_url: http://192.168.3.207:3000/v1
+      api_key: sk-ef1f903621fb1b6d83e1f0996d8f2f13
       model: qwen3.6:35b
