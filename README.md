@@ -8,6 +8,7 @@
 - **同步频率**: 每 2 分钟自动同步
 - **硬件环境**: 异构节点（新旧硬件混合）
 - **特殊适配**: 部分老节点 CPU 不支持 v2 微指令，需使用自定义 Calico 镜像
+- **仓库地址**: `git@github.com:weiyuanke/cluster-configs.git`
 
 ## 架构
 
@@ -15,81 +16,27 @@
 
 ```
 .
-├── charts/                    # 本地 Helm Chart 包 (.tgz) 和 FluxCD 控制器清单
-└── clusters/myhome/apps/      # 应用部署配置
-    ├── kustomization.yaml     # 应用开关控制（通过注释启用/禁用）
-    ├── cluster-configs-repo.yaml  # Git 仓库源配置
-    #- helm-repo.yaml          # Helm 仓库配置（已移除所有未使用的仓库）
-    └── [应用名称]/            # 各应用配置目录
+├── charts/                        # 本地 Helm Chart 包 (.tgz) 和 FluxCD 控制器 YAML
+│   ├── *.tgz                      # 预下载的 Helm Chart 包
+│   └── *.yaml                     # FluxCD 控制器部署清单
+└── clusters/myhome/
+    ├── apps/
+    │   ├── kustomization.yaml     # 应用总开关（注释/取消注释启用/禁用）
+    │   └── cluster-configs-repo.yaml  # Git 仓库源配置
+    └── [应用名]/                  # 各应用的 HelmRelease 和资源定义
+        ├── all.yaml               # 统一部署文件
+        └── kustomization.yaml     # 应用级聚合
 ```
 
 ### GitOps 工作流
 
+```
+开发者推送配置 → main 分支 → FluxCD 拉取 → 自动同步集群状态
+```
+
 1. 修改配置并推送到 `main` 分支
 2. FluxCD 每 2 分钟自动拉取并同步
 3. 集群状态自动与仓库保持一致
-
-## 已部署应用
-
-### 核心基础设施
-
-| 应用 | 用途 | 状态 |
-|------|------|------|
-| [cert-manager](./clusters/myhome/apps/cert-manager/) | TLS 证书自动管理 | ✅ |
-| [metallb](./clusters/myhome/apps/metallb/) | LoadBalancer 服务 | ✅ |
-| [nginx-ingress](./clusters/myhome/apps/nginx-ingress/) | Ingress 控制器 | ✅ |
-| [rook](./clusters/myhome/apps/rook/) | Ceph 分布式存储 (RBD/CephFS) | ✅ |
-| [hami](./clusters/myhome/apps/hami/) | GPU 设备调度与虚拟化 | ✅ |
-| [kube-stack](./clusters/myhome/apps/kube-stack/) | kube-prometheus-stack 监控 | ✅ |
-
-### 平台与中间件
-
-| 应用 | 用途 | 状态 |
-|------|------|------|
-| [kagent](./clusters/myhome/apps/kagent/) | AI Agent 平台 | ✅ |
-| [cnpg](./clusters/myhome/apps/cnpg/) | PostgreSQL 运算符 | ✅ |
-| [prometheus-community](./clusters/myhome/apps/prometheus-community/) | Prometheus 生态组件 | ✅ |
-
-### 应用服务
-
-| 应用 | 用途 | 状态 |
-|------|------|------|
-| [immich](./clusters/myhome/apps/immich/) | 照片/视频管理 | ✅ |
-| [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ✅ |
-| [voidllm](./clusters/myhome/apps/voidllm/) | LLM 代理网关 | ✅ |
-| [dashy](./clusters/myhome/apps/dashy/) | 导航仪表板 | ✅ |
-| [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ✅ |
-| [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
-| [ttyd](./clusters/myhome/apps/ttyd/) | Web 终端 | ✅ |
-| [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
-
-### 网络与访问
-
-| 应用 | 用途 | 状态 |
-|------|------|------|
-| [tailscale](./clusters/myhome/apps/tailscale/) | VPN 组网 | ✅ |
-| [twingate](./clusters/myhome/apps/twingate/) | 零信任网络访问 | ✅ |
-| [samba](./clusters/myhome/apps/samba/) | SMB 文件共享 | ✅ |
-
-### 已禁用/待部署应用
-
-以下应用已配置但当前禁用（在 `kustomization.yaml` 中注释）：
-
-- **jupyterhub** - 交互式计算平台
-- **kubeflow** - ML 工作流平台
-- **kubesphere** - K8s 多租户管理平台
-- **kuboard** - K8s 可视化面板
-- **dify** - AI 应用开发平台
-- **plane** - 项目管理工具
-- **openproject** - 项目协作平台
-- **opencost** - K8s 成本分析
-- **openkruise** - 应用自动化引擎
-- **rocm-operator** - AMD GPU 运算符
-- **fluid** - 数据集加速
-- **cloudshell** - Web Shell
-- **docker-registry** - 私有镜像仓库
-- **nginx** - 独立 Nginx
-- **metrics-server** - 资源指标
 
 ## Helm Chart 部署模式
 
@@ -107,8 +54,6 @@ spec:
         name: cluster-configs-repo
 ```
 
-**示例**: [opencost/all.yaml](./clusters/myhome/apps/opencost/all.yaml)
-
 ### 2. 远程 Helm 仓库
 
 从外部 Helm 仓库引用：
@@ -124,8 +69,6 @@ spec:
         name: repo-name
 ```
 
-**示例**: [cert-manager/repo.yaml](./clusters/myhome/apps/cert-manager/repo.yaml)
-
 ### 3. 外部 Git 仓库
 
 从其他 Git 仓库获取 Chart：
@@ -139,6 +82,59 @@ spec:
         kind: GitRepository
         name: external-repo
 ```
+
+## 已部署应用
+
+### 核心基础设施
+
+| 应用 | 用途 | 状态 |
+|------|------|------|
+| [cert-manager](./clusters/myhome/apps/cert-manager/) | TLS 证书自动管理 | ✅ |
+| [metallb](./clusters/myhome/apps/metallb/) | LoadBalancer 服务暴露 | ✅ |
+| [nginx-ingress](./clusters/myhome/apps/nginx-ingress/) | Ingress 控制器 | ✅ |
+| [rook-ceph](./clusters/myhome/apps/rook/) | Ceph 分布式存储 | ✅ |
+| [hami](./clusters/myhome/apps/hami/) | GPU 设备调度与虚拟化 | ✅ |
+| [kube-prometheus-stack](./clusters/myhome/apps/kube-stack/) | 监控栈 | ✅ |
+
+### 平台与中间件
+
+| 应用 | 用途 | 状态 |
+|------|------|------|
+| [kagent](./clusters/myhome/apps/kagent/) | AI Agent 平台 | ✅ |
+| [cnpg](./clusters/myhome/apps/cnpg/) | PostgreSQL 运算符 | ✅ |
+| [prometheus-community](./clusters/myhome/apps/prometheus-community/) | Prometheus 生态组件 | ✅ |
+
+### AI/LLM 服务
+
+| 应用 | 用途 | 状态 |
+|------|------|------|
+| [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ✅ |
+| [voidllm](./clusters/myhome/apps/voidllm/) | LLM 代理网关 | ✅ |
+
+### 应用服务
+
+| 应用 | 用途 | 状态 |
+|------|------|------|
+| [dashy](./clusters/myhome/apps/dashy/) | 导航仪表板 | ✅ |
+| [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ✅ |
+| [immich](./clusters/myhome/apps/immich/) | 照片/视频管理 | ✅ |
+| [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
+| [ttyd](./clusters/myhome/apps/ttyd/) | Web 终端 | ✅ |
+| [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
+
+### 网络与访问
+
+| 应用 | 用途 | 状态 |
+|------|------|------|
+| [tailscale](./clusters/myhome/apps/tailscale/) | VPN 组网 | ✅ |
+| [twingate](./clusters/myhome/apps/twingate/) | 零信任网络访问 | ✅ |
+| [samba](./clusters/myhome/apps/samba/) | SMB 文件共享 | ✅ |
+
+### 已禁用/待部署应用
+
+以下应用已配置但当前禁用（在 `kustomization.yaml` 中注释）：
+
+`jupyterhub` · `kubeflow` · `kubesphere` · `kuboard` · `dify` · `plane` · `openproject` · `opencost` · `openkruise` · `rocm-operator` · `fluid` · `cloudshell` · `docker-registry` · `nginx` · `metrics-server`
 
 ## 常用命令
 
