@@ -203,6 +203,8 @@ kind: Service
 metadata:
   name: nexusgate
   namespace: nexusgate
+  labels:
+    app: nexusgate 
 spec:
   selector:
     app: nexusgate
@@ -212,3 +214,23 @@ spec:
       port: 3000
       targetPort: 3000
       protocol: TCP
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    release: prom
+  name: nexusgate-metrics
+  namespace: nexusgate
+spec:
+  endpoints:
+  - interval: 30s
+    path: /metrics
+    port: http
+    scrapeTimeout: 10s
+  namespaceSelector:
+    matchNames:
+    - nexusgate
+  selector:
+    matchLabels:
+      app: nexusgate
