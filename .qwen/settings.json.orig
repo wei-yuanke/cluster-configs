@@ -41,8 +41,13 @@
       "Bash(operator.prometheus.io/name: *)",
       "Bash(eof)",
       "Bash(gh *)",
-      "Bash(tar *)"
+      "Bash(tar *)",
+      "Bash(git config *)",
+      "Bash(git reflog *)",
+      "Bash(ssh *)",
+      "Bash(true)",
+      "Bash(git stash)"
     ]
   },
-  "$version": 3
+  "$version": 4
 }
