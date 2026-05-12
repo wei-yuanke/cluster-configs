@@ -28,6 +28,18 @@ spec:
         pullPolicy: IfNotPresent
 ---
 apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: hostnetwork
+spec:
+  statefulSet:
+    pod:
+      tailscaleContainer:
+        resources: {}
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+---
+apiVersion: tailscale.com/v1alpha1
 kind: Connector
 metadata:
   name: ts-pod-cidrs
@@ -35,6 +47,7 @@ metadata:
 spec:
   replicas: 2
   hostnamePrefix: ts-pod-cidrs
+  proxyClass: hostnetwork
   subnetRouter:
     advertiseRoutes:
       - "192.168.3.0/24"
