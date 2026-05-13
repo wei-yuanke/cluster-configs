@@ -26,15 +26,15 @@ spec:
       image:
         repository: ghcr.io/tailscale/k8s-operator
         pullPolicy: IfNotPresent
----
-apiVersion: tailscale.com/v1alpha1
-kind: Connector
-metadata:
-  name: ts-pod-cidrs
-  namespace: tailscale
-spec:
-  replicas: 2
-  hostnamePrefix: ts-pod-cidrs
-  subnetRouter:
-    advertiseRoutes:
-      - "192.168.3.0/24"
+# ---
+# apiVersion: tailscale.com/v1alpha1
+# kind: Connector
+# metadata:
+#   name: ts-pod-cidrs
+#   namespace: tailscale
+# spec:
+#   replicas: 2
+#   hostnamePrefix: ts-pod-cidrs
+#   subnetRouter:
+#     advertiseRoutes:
+#       - "192.168.3.0/24"
