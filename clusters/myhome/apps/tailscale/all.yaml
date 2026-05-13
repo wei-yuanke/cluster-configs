@@ -45,7 +45,7 @@ metadata:
   name: ts-pod-cidrs-2
   namespace: tailscale
 spec:
-  replicas: 1
+  replicas: 2
   hostnamePrefix: ts-pod-cidrs-2
   subnetRouter:
     advertiseRoutes:
