@@ -9,7 +9,7 @@ spec:
   secretRef:
     name: my-app-git-ssh
   ref:
-    tag: immich-0.10.3
+    tag: immich-0.11.0
   interval: 5m
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
