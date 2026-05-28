@@ -41,4 +41,4 @@ resources:
   #- opencost
   #- metrics-server
   #- kuboard
-  - hermes-operator
+   #- hermes-operator
