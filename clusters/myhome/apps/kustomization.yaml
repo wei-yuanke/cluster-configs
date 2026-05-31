@@ -42,3 +42,4 @@ resources:
   #- metrics-server
   #- kuboard
    #- hermes-operator
+  - hindsight
