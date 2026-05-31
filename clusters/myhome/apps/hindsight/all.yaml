@@ -231,7 +231,7 @@ spec:
 
       image:
         repository: ankane/pgvector
-        tag: latest
+        tag: v0.5.1
         pullPolicy: IfNotPresent
 
       auth:
