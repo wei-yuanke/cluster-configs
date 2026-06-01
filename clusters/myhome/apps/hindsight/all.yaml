@@ -67,7 +67,10 @@ spec:
       # Environment variables
       env:
         #HINDSIGHT_API_LLM_PROVIDER: "groq"
-        HINDSIGHT_API_LLM_MODEL: "openai/gpt-oss-120b"
+        HINDSIGHT_API_LLM_MODEL: "qwen3.6:35b"
+        HINDSIGHT_API_LLM_BASE_URL: "http://192.168.3.207:3000/v1"
+        HINDSIGHT_API_LLM_API_KEY: "sk-7375f55f4cc1d4b717d69d8811080bfb"
+
 
       # Secret environment variables
       secrets:
@@ -97,25 +100,6 @@ spec:
         requests:
           cpu: 500m
           memory: 1Gi
-
-      # Liveness and readiness probes
-      livenessProbe:
-        httpGet:
-          path: /health
-          port: 8889
-        initialDelaySeconds: 30
-        periodSeconds: 10
-        timeoutSeconds: 5
-        failureThreshold: 3
-
-      readinessProbe:
-        httpGet:
-          path: /health
-          port: 8889
-        initialDelaySeconds: 10
-        periodSeconds: 5
-        timeoutSeconds: 3
-        failureThreshold: 3
 
       # Worker-specific environment variables
       env:
@@ -246,7 +230,6 @@ spec:
         enabled: true
         size: 80Gi
         # storageClass: ""
-
       resources:
         limits:
           cpu: 1000m
@@ -254,16 +237,6 @@ spec:
         requests:
           cpu: 250m
           memory: 256Mi
-
-      # External PostgreSQL connection details
-      # Only used if postgresql.enabled is false
-      external:
-        host: "postgresql"
-        port: 5432
-        database: "hindsight"
-        username: "hindsight"
-        # password: ""
-
     # TEI (Text Embeddings Inference) - optional standalone deployments
     # for reranking and/or embedding models
     tei:
