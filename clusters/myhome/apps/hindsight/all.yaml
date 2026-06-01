@@ -268,7 +268,7 @@ spec:
     # for reranking and/or embedding models
     tei:
       reranker:
-        enabled: false
+        enabled: true
         replicaCount: 1
         image:
           repository: ghcr.io/huggingface/text-embeddings-inference
@@ -288,25 +288,8 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 8090
-          initialDelaySeconds: 30
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 6
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 8090
-          initialDelaySeconds: 15
-          periodSeconds: 5
-          timeoutSeconds: 3
-          failureThreshold: 3
-
       embedding:
-        enabled: false
+        enabled: true
         replicaCount: 1
         image:
           repository: ghcr.io/huggingface/text-embeddings-inference
@@ -325,19 +308,3 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 8091
-          initialDelaySeconds: 30
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 6
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 8091
-          initialDelaySeconds: 15
-          periodSeconds: 5
-          timeoutSeconds: 3
-          failureThreshold: 3
