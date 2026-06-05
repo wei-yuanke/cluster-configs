@@ -45,6 +45,13 @@ spec:
           existingClaim: mydata-pvc
     valkey:
       enabled: true
+      controllers:
+        main:
+          containers:
+            main:
+              image:
+                repository: docker.io/valkey/valkey
+                tag: 9.1-alpine
     machine-learning:
       enabled: true
       persistence:
