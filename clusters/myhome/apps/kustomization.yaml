@@ -44,3 +44,4 @@ resources:
   #- hermes-operator
   - hermes-agent
   - hindsight
+  - apisix
