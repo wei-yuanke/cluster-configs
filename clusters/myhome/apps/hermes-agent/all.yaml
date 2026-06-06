@@ -12,6 +12,21 @@ spec:
     requests:
       storage: 100Gi
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hermes-agent
+  namespace: default
+spec:
+  type: LoadBalancer
+  selector:
+    app: hermes-agent
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,9 +46,11 @@ spec:
         - name: hermes-agent
           image: docker.m.daocloud.io/library/ubuntu:22.04
           command: ["sleep", "infinity"]
+          ports:
+            - containerPort: 80
           volumeMounts:
             - name: data-volume
-              mountPath: /root/data
+              mountPath: /root
       volumes:
         - name: data-volume
           persistentVolumeClaim:
