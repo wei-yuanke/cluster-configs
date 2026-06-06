@@ -1,0 +1,40 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hermes-agent-data
+  namespace: default
+spec:
+  storageClassName: ceph-filesystem
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hermes-agent
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hermes-agent
+  template:
+    metadata:
+      labels:
+        app: hermes-agent
+    spec:
+      containers:
+        - name: hermes-agent
+          image: docker.m.daocloud.io/library/ubuntu:22.04
+          command: ["sleep", "infinity"]
+          volumeMounts:
+            - name: data-volume
+              mountPath: /root/data
+      volumes:
+        - name: data-volume
+          persistentVolumeClaim:
+            claimName: hermes-agent-data
