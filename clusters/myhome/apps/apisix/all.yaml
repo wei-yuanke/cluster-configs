@@ -19,6 +19,18 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
+    ingress-controller:
+      enabled: true
+    replicaCount: 2
+    metrics:
+      serviceMonitor:
+        enabled: true
+        labels: {}
+        annotations: {}
+    apisix:
+      admin:
+        prometheus:
+          enabled: true
     rbac:
       create: true
     etcd:
