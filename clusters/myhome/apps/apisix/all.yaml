@@ -19,6 +19,9 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
+    global:
+      security:
+        allowInsecureImages: true
     apisix:
       image:
         registry: docker.xuanyuan.run
