@@ -19,6 +19,11 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
+    apisix:
+      image:
+        registry: docker.xuanyuan.run
+        repository: apache/apisix
+        tag: 3.16.0-ubuntu
     rbac:
       create: true
     etcd:
