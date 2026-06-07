@@ -19,18 +19,9 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
-    global:
-      security:
-        allowInsecureImages: true
-    apisix:
-      image:
-        registry: docker.xuanyuan.run
-        repository: apache/apisix
-        tag: 3.16.0-ubuntu
     rbac:
       create: true
     etcd:
       image:
-        registry: docker.xuanyuan.run
         repository: bitnamilegacy/etcd
         tag: 3.6.4-debian-12-r3
