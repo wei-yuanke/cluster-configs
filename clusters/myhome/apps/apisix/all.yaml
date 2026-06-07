@@ -25,7 +25,8 @@ spec:
     metrics:
       serviceMonitor:
         enabled: true
-        labels: {}
+        labels:
+          release: prom
         annotations: {}
     apisix:
       admin:
