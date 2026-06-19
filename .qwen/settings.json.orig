@@ -46,7 +46,8 @@
       "Bash(git reflog *)",
       "Bash(ssh *)",
       "Bash(true)",
-      "Bash(git stash)"
+      "Bash(git stash)",
+      "Bash(git stash *)"
     ]
   },
   "$version": 4

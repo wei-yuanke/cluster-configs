@@ -47,7 +47,8 @@
       "Bash(ssh *)",
       "Bash(true)",
       "Bash(git stash)",
-      "Bash(git stash *)"
+      "Bash(git stash *)",
+      "Agent(Explore)"
     ]
   },
   "$version": 4
