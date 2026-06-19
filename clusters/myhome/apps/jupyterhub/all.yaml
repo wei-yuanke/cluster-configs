@@ -25,3 +25,5 @@ spec:
     prePuller:
       continuous:
         enabled: false
+    cull:
+      enabled: false
