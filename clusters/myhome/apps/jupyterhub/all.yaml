@@ -22,3 +22,6 @@ spec:
     scheduling:
       userScheduler:
         enabled: false
+    prePuller:
+      continuous:
+        enabled: false
