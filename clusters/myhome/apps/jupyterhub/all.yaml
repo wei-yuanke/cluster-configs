@@ -13,7 +13,7 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: ./charts/jupyterhub-4.3.2.tgz
+      chart: ./charts/jupyterhub-4.4.0.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
