@@ -10,7 +10,7 @@ resources:
   - cnpg
   - rook
   - cert-manager
-  - nginx-ingress
+  #- nginx-ingress
   #- kube-stack
   #- nginx
   #- rocm-operator
