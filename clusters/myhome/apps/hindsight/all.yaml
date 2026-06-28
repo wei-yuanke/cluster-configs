@@ -44,9 +44,9 @@ spec:
         modelCache:
           enabled: true
           size: 10Gi
-          storageClass: ""
+          storageClass: "ceph-filesystem"
           accessModes:
-            - ReadWriteOnce
+            - ReadWriteMany
           annotations: {}
 
       # Extra volume mounts for the api container
@@ -124,9 +124,9 @@ spec:
         modelCache:
           enabled: true
           size: 10Gi
-          storageClass: ""
+          storageClass: "ceph-filesystem"
           accessModes:
-            - ReadWriteOnce
+            - ReadWriteMany
           annotations: {}
 
       # Extra volume mounts for the worker container
@@ -199,14 +199,6 @@ spec:
       persistence:
         enabled: true
         size: 80Gi
-        # storageClass: ""
-      resources:
-        limits:
-          cpu: 1000m
-          memory: 1Gi
-        requests:
-          cpu: 250m
-          memory: 256Mi
     # TEI (Text Embeddings Inference) - optional standalone deployments
     # for reranking and/or embedding models
     tei:
