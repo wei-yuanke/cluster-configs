@@ -42,8 +42,8 @@ spec:
       # See docs: developer/installation#bundling-custom-models-in-a-custom-image
       persistence:
         modelCache:
-          enabled: false
-          size: 5Gi
+          enabled: true
+          size: 10Gi
           storageClass: ""
           accessModes:
             - ReadWriteOnce
@@ -112,12 +112,6 @@ spec:
         # HTTP port for metrics/health (matches service.targetPort)
         HINDSIGHT_API_WORKER_HTTP_PORT: "8889"
 
-      # Pod disruption budget
-      podDisruptionBudget:
-        enabled: false
-        minAvailable: 1
-        # maxUnavailable: 1
-
       # Pod affinity/anti-affinity (overrides global affinity for this component)
       # affinity: {}
 
@@ -128,8 +122,8 @@ spec:
       # developer/installation#bundling-custom-models-in-a-custom-image
       persistence:
         modelCache:
-          enabled: false
-          size: 5Gi
+          enabled: true
+          size: 10Gi
           storageClass: ""
           accessModes:
             - ReadWriteOnce
