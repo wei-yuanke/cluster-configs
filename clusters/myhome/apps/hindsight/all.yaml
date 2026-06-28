@@ -230,9 +230,10 @@ spec:
         env:
           PAYLOAD_LIMIT: "10000000"
           MAX_CLIENT_BATCH_SIZE: "256"
-          ALL_PROXY: "socks5://192.168.3.98:9002"
-          HTTP_PROXY: "socks5://192.168.3.98:9002"
-          HTTPS_PROXY: "socks5://192.168.3.98:9002"
+          ALL_PROXY: "socks5h://192.168.3.98:9002"
+          HTTP_PROXY: "socks5h://192.168.3.98:9002"
+          HTTPS_PROXY: "socks5h://192.168.3.98:9002"
+          HF_ENDPOINT: "https://hf-mirror.com"
           NO_PROXY: "localhost,127.0.0.1,.cluster.local,.svc,10.0.0.0/8,192.168.0.0/16"
         resources:
           limits:
@@ -254,9 +255,10 @@ spec:
         env:
           PAYLOAD_LIMIT: "10000000"
           MAX_CLIENT_BATCH_SIZE: "256"
-          ALL_PROXY: "socks5://192.168.3.98:9002"
-          HTTP_PROXY: "socks5://192.168.3.98:9002"
-          HTTPS_PROXY: "socks5://192.168.3.98:9002"
+          ALL_PROXY: "socks5h://192.168.3.98:9002"
+          HTTP_PROXY: "socks5h://192.168.3.98:9002"
+          HTTPS_PROXY: "socks5h://192.168.3.98:9002"
+          HF_ENDPOINT: "https://hf-mirror.com"
           NO_PROXY: "localhost,127.0.0.1,.cluster.local,.svc,10.0.0.0/8,192.168.0.0/16"
         resources:
           limits:
