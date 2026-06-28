@@ -7,6 +7,38 @@ metadata:
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
+  name: qdran
+  namespace: ai
+spec:
+  chart:
+    spec:
+      chart: ./charts/qdrant-1.18.2.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-configs-repo
+        namespace: flux
+  interval: 10m
+  values:
+    image:
+      repository: docker.io/qdrant/qdrant
+      pullPolicy: IfNotPresent
+      tag: "v1.18.2"
+    persistence:
+      accessModes: ["ReadWriteOnce"]
+      size: 10Gi
+      storageClassName: ceph-filesystem
+    metrics:
+      serviceMonitor:
+        enabled: true
+        additionalLabels: {}
+        scrapeInterval: 30s
+        scrapeTimeout: 10s
+        targetPort: http
+        targetPath: "/metrics"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
   name: openwebui
   namespace: ai
 spec:
