@@ -117,10 +117,11 @@ spec:
 | [dashy](./clusters/myhome/apps/dashy/) | 导航仪表板 | ✅ |
 | [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ❌ |
 | [immich](./clusters/myhome/apps/immich/) | 照片/视频管理 | ✅ |
+| [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
+| [n8n](./clusters/myhome/apps/n8n/) | 工作流自动化工具 | ✅ |
 | [nexusgate](./clusters/myhome/apps/nexusgate/) | Nexus 网关服务 | ✅ |
 | [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
 | [ttyd](./clusters/myhome/apps/ttyd/) | Web 终端 | ❌ |
-| [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
 
 ### 网络与访问
 

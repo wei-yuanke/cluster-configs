@@ -1,0 +1,58 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: n8n
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: n8n
+  namespace: n8n
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ./charts/n8n-2.0.1.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-configs-repo
+        namespace: flux
+  values:
+    image:
+      repository: n8nio/n8n
+      pullPolicy: IfNotPresent
+      tag: ""
+    main:
+      persistence:
+        enabled: true
+        type: dynamic
+        storageClass: "ceph-filesystem"
+        accessModes:
+          - ReadWriteOnce
+        size: 10Gi
+      nodeSelector: {}
+    worker:
+      enabled: true
+      persistence:
+        enabled: true
+        type: dynamic
+        storageClass: "ceph-filesystem"
+        accessModes:
+          - ReadWriteOnce
+        size: 10Gi
+      replicaCount: 1
+      nodeSelector: {}
+    webhook:
+      enabled: true
+      persistence:
+        enabled: true
+        type: dynamic
+        storageClass: "ceph-filesystem"
+        accessModes:
+          - ReadWriteOnce
+        size: 10Gi
+      replicaCount: 1
+      nodeSelector: {}
+    valkey:
+      enabled: false
