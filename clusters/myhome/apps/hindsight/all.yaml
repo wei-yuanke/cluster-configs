@@ -160,19 +160,6 @@ spec:
         type: ClusterIP
         port: 3000
         targetPort: 3000
-
-      # Resource limits and requests
-      resources:
-        limits:
-          cpu: 1000m
-          memory: 2Gi
-        requests:
-          cpu: 250m
-          memory: 512Mi
-      # Pod affinity/anti-affinity (overrides global affinity for this component)
-      # affinity: {}
-
-      # Environment variables
       env:
         NODE_ENV: "production"
         HINDSIGHT_CP_HOSTNAME: "0.0.0.0"
@@ -198,7 +185,8 @@ spec:
 
       persistence:
         enabled: true
-        size: 80Gi
+        size: 50Gi
+        storageClass: "ceph-filesystem"
     # TEI (Text Embeddings Inference) - optional standalone deployments
     # for reranking and/or embedding models
     tei:
