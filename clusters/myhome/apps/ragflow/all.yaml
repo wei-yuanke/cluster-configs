@@ -1,0 +1,103 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ragf
+  namespace: agenthub
+spec:
+  chart:
+    spec:
+      chart: ./charts/ragflow-0.1.1.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-app-configs-repo
+        namespace: flux
+  interval: 10m
+  values:
+    env:
+      DOC_ENGINE: elasticsearch
+      STACK_VERSION: "8.11.3"
+      ELASTIC_PASSWORD: infini_rag_flow_helm
+      MYSQL_PASSWORD: infini_rag_flow_helm
+      MYSQL_DBNAME: rag_flow
+      MINIO_ROOT_USER: rag_flow
+      MINIO_PASSWORD: infini_rag_flow_helm
+      REDIS_PASSWORD: infini_rag_flow_helm
+      TZ: "Asia/Shanghai"
+      HF_ENDPOINT: https://hf-mirror.com
+      MAX_CONTENT_LENGTH: "134217728"
+      DOC_BULK_SIZE: 4
+      EMBEDDING_BATCH_SIZE: 16
+    ragflow:
+      image:
+        repository: infiniflow/ragflow
+        tag: v0.26.2
+      llm_factories:
+        # factory_llm_infos:
+        # - name: OpenAI-API-Compatible
+        #   logo: ""
+        #   tags: "LLM,TEXT EMBEDDING,SPEECH2TEXT,MODERATION"
+        #   status: "1"
+        #   llm:
+        #     - llm_name: my-custom-llm
+        #       tags: "LLM,CHAT,"
+        #       max_tokens: 100000
+        #       model_type: chat
+        #       is_tools: false
+    elasticsearch:
+      image:
+        repository: elasticsearch
+        tag: "8.11.3"
+      initContainers:
+        alpine:
+          repository: alpine
+          tag: 3.23.5
+        busybox:
+          repository: busybox
+          tag: 1.38.0
+      storage:
+        className: "local-path-gpfs"
+        capacity: 500Gi
+    minio:
+      enabled: true
+      image:
+        repository: quay.io/minio/minio
+        tag: RELEASE.2023-12-20T01-00-02Z
+      storage:
+        className: "local-path-gpfs"
+        capacity: 500Gi
+    mysql:
+      enabled: true
+      image:
+        repository: mysql
+        tag: 8.0.39
+      storage:
+        className: "local-path-gpfs"
+        capacity: 50Gi
+    redis:
+      enabled: true
+      image:
+        repository: valkey/valkey
+        tag: 8
+      storage:
+        className: "local-path-gpfs"
+        capacity: 5Gi
+      persistence:
+        enabled: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ragf-ragflow-lb
+  namespace: agenthub
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/component: ragflow
+    app.kubernetes.io/instance: ragf
+    app.kubernetes.io/name: ragflow
+  type: LoadBalancer
