@@ -47,3 +47,4 @@ resources:
   - hindsight
   - apisix
   - n8n
+  - ragflow
