@@ -15,7 +15,7 @@ spec:
       chart: ./charts/ragflow-0.1.1.tgz
       sourceRef:
         kind: GitRepository
-        name: cluster-app-configs-repo
+        name: cluster-configs-repo
         namespace: flux
   interval: 10m
   values:
