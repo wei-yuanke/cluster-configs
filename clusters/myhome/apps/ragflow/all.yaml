@@ -60,33 +60,21 @@ spec:
         busybox:
           repository: busybox
           tag: 1.38.0
-      storage:
-        className: "local-path-gpfs"
-        capacity: 500Gi
     minio:
       enabled: true
       image:
         repository: quay.io/minio/minio
         tag: RELEASE.2023-12-20T01-00-02Z
-      storage:
-        className: "local-path-gpfs"
-        capacity: 500Gi
     mysql:
       enabled: true
       image:
         repository: mysql
         tag: 8.0.39
-      storage:
-        className: "local-path-gpfs"
-        capacity: 50Gi
     redis:
       enabled: true
       image:
         repository: valkey/valkey
         tag: 8
-      storage:
-        className: "local-path-gpfs"
-        capacity: 5Gi
       persistence:
         enabled: true
 ---
