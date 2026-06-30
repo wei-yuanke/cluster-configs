@@ -44,7 +44,7 @@ spec:
       replicaCount: 1
       nodeSelector: {}
     webhook:
-      enabled: true
+      enabled: false
       persistence:
         enabled: true
         type: dynamic
