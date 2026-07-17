@@ -32,7 +32,7 @@ resources:
   #- searxng
   #- plane
   #- openproject
-  - jupyterhub
+  # - jupyterhub
   #- kubeflow
   #- kubesphere
   - myserver
