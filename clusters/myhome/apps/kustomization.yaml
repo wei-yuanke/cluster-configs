@@ -44,7 +44,7 @@ resources:
   #- hermes-operator
   - hermes-agent
   - gatekeeper
-  - hindsight
+  # - hindsight
   - apisix
   # - n8n
   # - ragflow
