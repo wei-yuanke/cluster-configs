@@ -14,7 +14,7 @@ resources:
   #- kube-stack
   #- nginx
   #- rocm-operator
-  - kagent
+  # - kagent
   #- agent-hub
   - prometheus-community
   - open-webui
