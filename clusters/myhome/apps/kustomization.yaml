@@ -46,5 +46,5 @@ resources:
   - gatekeeper
   - hindsight
   - apisix
-  - n8n
-  - ragflow
+  # - n8n
+  # - ragflow
