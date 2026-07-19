@@ -23,7 +23,7 @@ resources:
   - twingate
   - tailscale
   - hami
-  #- tetragon
+  - tetragon
   #- voidllm
   #- ollama-gateway
   #- dify
