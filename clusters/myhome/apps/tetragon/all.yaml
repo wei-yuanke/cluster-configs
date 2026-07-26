@@ -14,10 +14,11 @@ spec:
         name: cluster-configs-repo
         namespace: flux
   values:
-    healthGrpc:
-      enabled: true
-      port: 37800          # 改为其他端口
-      interval: 10
+    tetragon:
+      healthGrpc:
+        enabled: true
+        port: 37800          # 改为其他端口
+        interval: 10
     prometheus:
       serviceMonitor:
         enabled: true
