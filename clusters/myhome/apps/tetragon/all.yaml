@@ -16,7 +16,7 @@ spec:
   values:
     healthGrpc:
       enabled: true
-      port: 6780          # 改为其他端口
+      port: 37800          # 改为其他端口
       interval: 10
     prometheus:
       serviceMonitor:
