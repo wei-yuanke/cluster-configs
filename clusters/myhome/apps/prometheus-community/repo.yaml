@@ -82,6 +82,16 @@ spec:
   interval: 10m
   values:
     grafana:
+      grafana.ini:
+        database:
+          type: postgres
+          host: grafana-db-rw.cnpg.svc.cluster.local:5432
+      extraEnv:
+        GF_DATABASE_HOST: "grafana-db-rw.cnpg.svc.cluster.local:5432"
+        GF_DATABASE_NAME: "grafana"
+        GF_DATABASE_TYPE: "postgres"
+        GF_DATABASE_USER: "grafana"
+        GF_DATABASE_PASSWORD: "ChangeMeToAStrongPassword123!"
       persistence:
         enabled: true
         type: sts
