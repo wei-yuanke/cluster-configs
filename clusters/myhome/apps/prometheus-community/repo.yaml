@@ -93,6 +93,8 @@ spec:
           host: grafana-db-rw.cnpg.svc.cluster.local:5432
           name: grafana
           user: grafana
+          password: ChangeMeToAStrongPassword123!
+          ssl_mode: disable
       persistence:
         enabled: true
         type: sts
