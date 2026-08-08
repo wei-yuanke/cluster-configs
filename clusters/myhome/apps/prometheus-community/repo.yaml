@@ -95,6 +95,7 @@ spec:
           user: grafana
           password: ChangeMeToAStrongPassword123!
           ssl_mode: disable
+      extraEnv: []
       persistence:
         enabled: true
         type: sts
