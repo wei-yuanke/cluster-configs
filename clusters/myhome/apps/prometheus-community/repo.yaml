@@ -81,6 +81,11 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    prometheusOperator:
+      admissionWebhooks:
+        enabled: false          # 禁用 webhook 功能
+        patch:
+          enabled: false        # 禁用证书生成 Job
     grafana:
       grafana.ini:
         database:
