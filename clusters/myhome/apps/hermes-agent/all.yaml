@@ -26,32 +26,4 @@ spec:
       port: 80
       targetPort: 80
       protocol: TCP
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: hermes-agent
-  namespace: default
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: hermes-agent
-  template:
-    metadata:
-      labels:
-        app: hermes-agent
-    spec:
-      containers:
-        - name: hermes-agent
-          image: docker.m.daocloud.io/library/ubuntu:22.04
-          command: ["sleep", "infinity"]
-          ports:
-            - containerPort: 80
-          volumeMounts:
-            - name: data-volume
-              mountPath: /root
-      volumes:
-        - name: data-volume
-          persistentVolumeClaim:
-            claimName: hermes-agent-data
+
