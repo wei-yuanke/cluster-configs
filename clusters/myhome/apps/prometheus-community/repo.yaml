@@ -95,12 +95,11 @@ spec:
           user: grafana
           ssl_mode: disable
       extraEnv: []
-      env:
+      envValueFrom:
         GF_DATABASE_PASSWORD:
-          valueFrom:
-            secretKeyRef:
-              name: grafana-db-secret
-              key: password
+          secretKeyRef:
+            name: grafana-db-secret
+            key: password
       persistence:
         enabled: true
         type: sts
