@@ -53,18 +53,3 @@ spec:
   resources:
     requests:
       storage: 100Gi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: hermes-agent
-  namespace: default
-spec:
-  type: LoadBalancer
-  selector:
-    app: hermes-agent
-  ports:
-    - name: http
-      port: 80
-      targetPort: 80
-      protocol: TCP
