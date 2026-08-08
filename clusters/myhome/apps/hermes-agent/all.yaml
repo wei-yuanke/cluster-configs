@@ -34,12 +34,6 @@ spec:
     persistence:
       size: 100Gi
     resources: {}
-      # limits:
-      #   cpu: 4
-      #   memory: 8Gi
-      # requests:
-      #   cpu: 4
-      #   memory: 8Gi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
