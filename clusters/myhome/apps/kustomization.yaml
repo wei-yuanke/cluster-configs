@@ -46,6 +46,6 @@ resources:
   - hermes-agent
   # - gatekeeper
   # - hindsight
-  - apisix
+  # - apisix
   # - n8n
   # - ragflow
