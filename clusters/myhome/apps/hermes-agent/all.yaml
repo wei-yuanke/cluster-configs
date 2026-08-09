@@ -8,7 +8,7 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: ./charts/hermes-agent-0.3.5.tgz
+      chart: ./charts/hermes-agent-0.3.6.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
@@ -34,16 +34,3 @@ spec:
     persistence:
       size: 100Gi
     resources: {}
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: hermes-agent-data
-  namespace: default
-spec:
-  storageClassName: ceph-filesystem
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 100Gi
