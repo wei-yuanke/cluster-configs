@@ -3,95 +3,95 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: myserver
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: os-server
-  namespace: myserver
-  labels:
-    app: openssh-server
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: openssh-server
-  template:
-    metadata:
-      labels:
-        app: openssh-server
-    spec:
-      containers:
-        - name: openssh-server
-          image: lscr.io/linuxserver/openssh-server:latest
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: TZ
-              value: "Asia/Shanghai"
-            - name: USER_NAME
-              value: "admin"
-            - name: PUBLIC_KEY_FILE
-              value: "/keys/keys.pub"
-            - name: SUDO_ACCESS
-              value: "false"
-            - name: PASSWORD_ACCESS
-              value: "false"
-          ports:
-            - containerPort: 2222
-              protocol: TCP
-          volumeMounts:
-            - name: ssh-keys
-              mountPath: /keys
-              readOnly: true
-            - name: config
-              mountPath: /config
-      volumes:
-        - name: ssh-keys
-          configMap:
-            name: openssh-keys
-            defaultMode: 0600
-        - name: config
-          emptyDir: {}
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: openssh-keys
-  namespace: myserver
-data:
-  keys.pub: |
-    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAORCYV8lsACvHRV1tge0vIhd8KLDrsQXOrkilI8BChM weiyuanke@weiyuankes-MacBook-Pro-Lj.local
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: os-server
-  namespace: myserver
-spec:
-  selector:
-    app: openssh-server
-  type: ClusterIP
-  ports:
-    - name: ssh
-      port: 2222
-      targetPort: 2222
-      protocol: TCP
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: os-server-tailscale
-  namespace: myserver
-spec:
-  ports:
-    - name: ssh
-      port: 2222
-      targetPort: 2222
-      protocol: TCP
-  selector:
-    app: openssh-server
-  type: LoadBalancer
-  loadBalancerClass: tailscale
+# ---
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: os-server
+#   namespace: myserver
+#   labels:
+#     app: openssh-server
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: openssh-server
+#   template:
+#     metadata:
+#       labels:
+#         app: openssh-server
+#     spec:
+#       containers:
+#         - name: openssh-server
+#           image: lscr.io/linuxserver/openssh-server:latest
+#           env:
+#             - name: PUID
+#               value: "1000"
+#             - name: PGID
+#               value: "1000"
+#             - name: TZ
+#               value: "Asia/Shanghai"
+#             - name: USER_NAME
+#               value: "admin"
+#             - name: PUBLIC_KEY_FILE
+#               value: "/keys/keys.pub"
+#             - name: SUDO_ACCESS
+#               value: "false"
+#             - name: PASSWORD_ACCESS
+#               value: "false"
+#           ports:
+#             - containerPort: 2222
+#               protocol: TCP
+#           volumeMounts:
+#             - name: ssh-keys
+#               mountPath: /keys
+#               readOnly: true
+#             - name: config
+#               mountPath: /config
+#       volumes:
+#         - name: ssh-keys
+#           configMap:
+#             name: openssh-keys
+#             defaultMode: 0600
+#         - name: config
+#           emptyDir: {}
+# ---
+# apiVersion: v1
+# kind: ConfigMap
+# metadata:
+#   name: openssh-keys
+#   namespace: myserver
+# data:
+#   keys.pub: |
+#     ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAORCYV8lsACvHRV1tge0vIhd8KLDrsQXOrkilI8BChM weiyuanke@weiyuankes-MacBook-Pro-Lj.local
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: os-server
+#   namespace: myserver
+# spec:
+#   selector:
+#     app: openssh-server
+#   type: ClusterIP
+#   ports:
+#     - name: ssh
+#       port: 2222
+#       targetPort: 2222
+#       protocol: TCP
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: os-server-tailscale
+#   namespace: myserver
+# spec:
+#   ports:
+#     - name: ssh
+#       port: 2222
+#       targetPort: 2222
+#       protocol: TCP
+#   selector:
+#     app: openssh-server
+#   type: LoadBalancer
+#   loadBalancerClass: tailscale
