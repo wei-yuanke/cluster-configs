@@ -22,8 +22,8 @@ resources:
   #- openkruise
   - twingate
   - tailscale
-  - hami
-  - tetragon
+  # - hami
+  # - tetragon
   #- voidllm
   #- ollama-gateway
   #- dify
