@@ -136,10 +136,3 @@ spec:
       service:
         type: ClusterIP
         port: 3000
-      resources:
-        requests:
-          cpu: 500m
-          memory: 500Mi
-        limits:
-          cpu: "1"
-          memory: 1Gi
