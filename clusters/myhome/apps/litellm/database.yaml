@@ -1,0 +1,27 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: litellm-writer-secret
+  namespace: cnpg
+type: Opaque
+stringData:
+  username: "immich"
+  password: "immich"
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: litellm
+  namespace: cnpg
+spec:
+  bootstrap:
+    initdb:
+      database: litellm
+      owner: immich
+      secret:
+        name: litellm-writer-secret
+  instances: 1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
+  storage:
+    size: 10Gi
