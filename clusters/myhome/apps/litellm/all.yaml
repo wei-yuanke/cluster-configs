@@ -42,16 +42,6 @@ spec:
           name: litellm-writer-secret
           usernameKey: username
           passwordKey: password
-      reader:
-        host: ""
-        port: 5432
-        dbname: ""
-        schema: ""
-        useIAMAuth: false
-        passwordSecret:
-          name: litellm-reader-secret
-          usernameKey: username
-          passwordKey: password
     redis:
       cluster: false
       host: ""
