@@ -124,11 +124,6 @@ spec:
           port: http
         initialDelaySeconds: 5
         periodSeconds: 10
-      hpa:
-        enabled: true
-        minReplicas: 1
-        maxReplicas: 4
-        targetCPUUtilizationPercentage: 70
     ui:
       enabled: true
       logLevel: INFO
