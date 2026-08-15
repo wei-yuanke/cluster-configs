@@ -1,0 +1,38 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ubuntu-server
+  namespace: default
+spec:
+  chart:
+    spec:
+      chart: ./charts/ubuntu-server-0.2.0.tgz
+      sourceRef:
+        kind: GitRepository
+        name: cluster-configs-repo
+        namespace: flux
+  interval: 10m
+  values:
+    replicaCount: 1
+    image:
+      repository: ghcr.io/phusion/baseimage
+      tag: "resolute-1.0.9"
+    authorizedKeys:
+      # Add your SSH public key here
+      - "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDT1nm85OyRAMd+CkHgX/MmMh/rSmT9XhPJzHGg9s8NOgdv0zp+znZ5Coc29zIkvh7yQEw7NhmMYzTNUQdWr4OsxT7PXbsrBrnOIgz0cCDB+17Br7de/QiU03d9IvqP+4mQii0V2ypJ6U/z7ZlCsMeqCQIxWu9OhLkQY3lh6d1gxbYO39gOyHLnDz0wFBDBJh7MxQoZAb86ELHeZzSysvmBhUXRrPFhAQ4thVggxWgmz3LZofxse/oBdM9H/v6GHgcHf0u1Q/zbxdHOadmYDhdNRq7GlCJ0GhvnC7bJHtaIdu37w9dQMOzigyh2h+TJoYrxIfzjnj3kkIBpf68+n3lBpu9leeSeFOxgkwPCN7prdTbaDMaKfPXHWBS6x/YyDA40bxD6kbnQYXrO12ax7OoClifbF4NxRsln3pMmtEXjyrjJXEDWy50J/BHH+1fzPiO1J0Tolsnfz7vu/V73Q60koTSI+nm4hNqJ495OC4rUQUbWAF6H5RRjXoo/IXPcGK0= yuankewei@yuankes-MacBook-Pro.local"
+    resources:
+      limits:
+        cpu: "2"
+        memory: 4Gi
+      requests:
+        cpu: "500m"
+        memory: 1Gi
+    persistence:
+      enabled: true
+      accessMode: ReadWriteMany
+      size: 20Gi
+      mountPath: /data
+    service:
+      type: LoadBalancer
+      port: 22
+      targetPort: 22

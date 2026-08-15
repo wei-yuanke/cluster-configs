@@ -37,6 +37,7 @@ resources:
   #- kubeflow
   #- kubesphere
   - myserver
+  - ubuntu-server
   - nexusgate
   #- fluid
   #- opencost
