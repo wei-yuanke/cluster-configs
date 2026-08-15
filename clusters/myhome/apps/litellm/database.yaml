@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: litellm-writer-secret
-  namespace: cnpg
+  namespace: ai
 type: Opaque
 stringData:
   username: "immich"
@@ -13,7 +13,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: litellm
-  namespace: cnpg
+  namespace: ai
 spec:
   bootstrap:
     initdb:
