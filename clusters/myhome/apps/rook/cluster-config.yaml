@@ -83,7 +83,7 @@ spec:
             priorityClassName: system-cluster-critical
         storageClass:
           enabled: true
-          isDefault: false
+          isDefault: true
           name: ceph-filesystem
           pool: data0
           reclaimPolicy: Delete
