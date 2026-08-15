@@ -29,6 +29,7 @@ spec:
         memory: 1Gi
     persistence:
       enabled: true
+      storageClass: "ceph-filesystem"
       accessMode: ReadWriteMany
       size: 20Gi
       mountPath: /data
