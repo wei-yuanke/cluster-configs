@@ -73,7 +73,7 @@ spec:
       enabled: true
       logLevel: DEBUG
       extraEnv: []
-      backendUrl: "http://litellm-litellm-gateway.ai.svc.cluster.local:4000"
+      backendUrl: "http://litellm-litellm-gateway.ai.svc.cluster.local:4000/api"
       image:
         repository: ghcr.io/berriai/litellm-ui
         tag: "v1.89.2"
