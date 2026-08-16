@@ -121,5 +121,5 @@ spec:
         tag: "v1.89.2"
         pullPolicy: IfNotPresent
       service:
-        type: ClusterIP
+        type: LoadBalancer
         port: 3000
