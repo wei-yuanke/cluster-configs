@@ -14,6 +14,23 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    migrationJob:
+      enabled: true
+      backoffLimit: 4
+      ttlSecondsAfterFinished: 120
+      image:
+        repository: ghcr.io/berriai/litellm-migrations
+        tag: "v1.89.2" # defaults to .Chart.AppVersion
+        pullPolicy: IfNotPresent
+      # Extra env appended to the migration container. The migration entrypoint
+      # uses the v2 resolver by default (no diff-and-force recovery — avoids the
+      # schema thrashing seen during rolling deploys). To opt back into the v1
+      # resolver, append `- name: USE_V2_MIGRATION_RESOLVER` / `value: "false"`.
+      extraEnv:
+      - name: USE_V2_MIGRATION_RESOLVER
+        value: false
+      - name: PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK
+        value: "true"
     ingress:
       enabled: false
       className: "nginx"
