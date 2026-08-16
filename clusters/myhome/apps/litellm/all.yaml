@@ -22,6 +22,8 @@ spec:
       secretName: litellm-master-key-secret
       secretKey: master-key
     database:
+      migration:
+        enabled: false
       writer:
         host: "litellm-rw.cnpg.svc.cluster.local"
         port: 5432
