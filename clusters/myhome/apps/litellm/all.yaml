@@ -14,8 +14,6 @@ spec:
         namespace: flux
   interval: 10m
   values:
-    migrationJob:
-      enabled: false
     ingress:
       enabled: false
       className: "nginx"
