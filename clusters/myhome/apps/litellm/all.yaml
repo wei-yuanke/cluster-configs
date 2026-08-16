@@ -25,7 +25,7 @@ spec:
       migration:
         enabled: false
       writer:
-        host: "litellm-rw.cnpg.svc.cluster.local"
+        host: "litellm-rw.ai.svc.cluster.local"
         port: 5432
         dbname: "litellm"
         schema: ""
