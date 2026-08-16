@@ -24,8 +24,6 @@ spec:
       secretName: litellm-master-key-secret
       secretKey: master-key
     database:
-      migration:
-        enabled: false
       writer:
         host: "litellm-rw.ai.svc.cluster.local"
         port: 5432
