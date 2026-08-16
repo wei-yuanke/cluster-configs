@@ -28,7 +28,7 @@ spec:
       # resolver, append `- name: USE_V2_MIGRATION_RESOLVER` / `value: "false"`.
       extraEnv:
       - name: USE_V2_MIGRATION_RESOLVER
-        value: false
+        value: "false"
       - name: PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK
         value: "true"
     ingress:
