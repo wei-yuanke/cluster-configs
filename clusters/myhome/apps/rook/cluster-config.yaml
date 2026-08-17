@@ -49,16 +49,10 @@ spec:
         useAllNodes: false
         useAllDevices: false
         nodes:
-        - name: thinkpad
-          devices:
-          - name: /dev/mapper/fedora-data
         - name: dell
           devices:
           - name: /dev/sdb
           - name: /dev/sdc
-        - name: new-acer
-          devices:
-          - name: /dev/sda4
         - name: yo1
           devices:
           - name: /dev/nvme0n1p7
