@@ -53,6 +53,7 @@ spec:
           devices:
           - name: /dev/sdb
           - name: /dev/sdc
+          - name: /dev/sdd
         - name: yo1
           devices:
           - name: /dev/nvme0n1p7
