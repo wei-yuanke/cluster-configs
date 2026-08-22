@@ -216,21 +216,6 @@ spec:
         name: litellm-db-secret
         usernameKey: username
         passwordKey: password
-
-      # Optional read-replica routing. When set, the proxy sends read-only
-      # queries (find_*, count, group_by, query_raw/_first) to this URL while
-      # writes continue to go to db.url. Useful for Aurora-style clusters with
-      # separate reader/writer endpoints. Leave empty to keep single-DB behavior.
-      # When IAM_TOKEN_DB_AUTH is enabled, the reader URL is auto-refreshed
-      # alongside the writer (host/port/user/db are parsed from this URL once
-      # at startup; only the IAM token rotates).
-      #
-      # If the URL embeds credentials, prefer db.secret.readReplicaUrlKey over
-      # this field — the plain value is rendered into the pod spec and the
-      # Helm release secret. This field is intended for credential-less URLs
-      # only (e.g. when IAM_TOKEN_DB_AUTH supplies the token at runtime).
-      readReplicaUrl: ""
-
       # Use the Stackgres Helm chart to deploy an instance of a Stackgres cluster.
       #  The Stackgres Operator must already be installed within the target
       #  Kubernetes cluster.
