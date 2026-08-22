@@ -208,15 +208,12 @@ spec:
     affinity: {}
 
     db:
-      # Use an existing postgres server/cluster
-      useExisting: false
-
-      # How to connect to the existing postgres server/cluster
-      endpoint: localhost
+      useExisting: true
+      endpoint: litellm-rw.ai.svc.cluster.local
       database: litellm
       url: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@$(DATABASE_HOST)/$(DATABASE_NAME)
       secret:
-        name: postgres
+        name: litellm-db-secret
         usernameKey: username
         passwordKey: password
         # Optional: when set, DATABASE_HOST will be sourced from this secret key instead of db.endpoint
