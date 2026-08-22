@@ -298,8 +298,8 @@ spec:
     postgresql:
       architecture: standalone
       image:
-        repository: bitnamilegacy/postgresql
-        tag: 16.2.0-debian-12-r6
+        repository: ghcr.io/tensorchord/cloudnative-vectorchord #bitnamilegacy/postgresql
+        tag: 16.9-0.4.3 #16.2.0-debian-12-r6
       volumePermissions:
         image:
           repository: bitnamilegacy/os-shell
