@@ -145,49 +145,10 @@ spec:
       # limits:
       #   cpu: "1"
       #   memory: 4Gi
-
     autoscaling:
       enabled: false
-      minReplicas: 1
-      maxReplicas: 100
-      targetCPUUtilizationPercentage: 80
-      # targetMemoryUtilizationPercentage: 80
-      # behavior: {}
-
-    # Autoscaling with keda is mutually exclusive with hpa
     keda:
       enabled: false
-      minReplicas: 1
-      maxReplicas: 100
-      pollingInterval: 30
-      cooldownPeriod: 300
-      # fallback:
-      #   failureThreshold: 3
-      #   replicas: 11
-      restoreToOriginalReplicaCount: false
-      scaledObject:
-        annotations: {}
-      triggers: []
-      # - type: prometheus
-      #   metadata:
-      #     serverAddress: http://<prometheus-host>:9090
-      #     metricName: http_requests_total
-      #     threshold: '100'
-      #     query: sum(rate(http_requests_total{deployment="my-deployment"}[2m]))
-      behavior: {}
-      # scaleDown:
-      #   stabilizationWindowSeconds: 300
-      #   policies:
-      #   - type: Pods
-      #     value: 1
-      #     periodSeconds: 180
-      # scaleUp:
-      #   stabilizationWindowSeconds: 300
-      #   policies:
-      #   - type: Pods
-      #     value: 2
-      #     periodSeconds: 60
-
     # Additional volumes on the output Deployment definition.
     volumes: []
     # - name: foo
@@ -216,10 +177,6 @@ spec:
         name: litellm-db-secret
         usernameKey: username
         passwordKey: password
-      # Use the Stackgres Helm chart to deploy an instance of a Stackgres cluster.
-      #  The Stackgres Operator must already be installed within the target
-      #  Kubernetes cluster.
-      # TODO: Stackgres deployment currently unsupported
       useStackgresOperator: false
       deployStandalone: false
 
@@ -326,21 +283,6 @@ spec:
     #   value: EXTRA_ENV_VAR_VALUE
     # Additional Kubernetes resources to deploy with litellm
     extraResources: []
-
-    # - apiVersion: v1
-    #   kind: ConfigMap
-    #   metadata:
-    #     name: my-extra-config
-    #   data:
-    #     foo: bar
-    # Pod Disruption Budget
-    pdb:
-      enabled: false
-      # Set exactly one of the following. If both are set, minAvailable takes precedence.
-      minAvailable: null # e.g. "50%" or 1
-      maxUnavailable: null # e.g. 1 or "20%"
-      annotations: {}
-      labels: {}
 
     serviceMonitor:
       enabled: false
