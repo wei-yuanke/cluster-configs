@@ -30,7 +30,7 @@ spec:
     ingress:
       enabled: true
       className: "apisix"
-      host: "litellm.local.home"
+      host: "litellm.local"
     masterKey:
       secretName: litellm-master-key-secret
       secretKey: master-key
