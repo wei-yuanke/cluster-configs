@@ -28,8 +28,8 @@ spec:
       - name: PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK
         value: "true"
     ingress:
-      enabled: false
-      className: "nginx"
+      enabled: true
+      className: "apisix"
       host: "litellm.local.home"
     masterKey:
       secretName: litellm-master-key-secret
@@ -72,13 +72,15 @@ spec:
       service:
         type: ClusterIP
         port: 4001
+      hpa:
+        enabled: false
     ui:
       enabled: true
       logLevel: DEBUG
-      extraEnv:
-      - name: LITELLM_BASE_PATH
-        value: "/litellm"
-      backendUrl: "http://litellm-litellm-gateway.ai.svc.cluster.local:4000/api"
-      service:
-        type: LoadBalancer
-        port: 3000
+      # extraEnv:
+      # - name: LITELLM_BASE_PATH
+      #   value: "/litellm"
+      # backendUrl: "http://litellm-litellm-gateway.ai.svc.cluster.local:4000/api"
+      # service:
+      #   type: LoadBalancer
+      #   port: 3000
