@@ -216,14 +216,6 @@ spec:
         name: litellm-db-secret
         usernameKey: username
         passwordKey: password
-        # Optional: when set, DATABASE_HOST will be sourced from this secret key instead of db.endpoint
-        endpointKey: ""
-        # Optional: when set, DATABASE_URL_READ_REPLICA will be sourced from this
-        # secret key instead of db.readReplicaUrl. Prefer this over the plain
-        # value: read-replica URLs typically embed credentials, and a value
-        # written to db.readReplicaUrl ends up visible in the rendered pod spec
-        # and the Helm release secret.
-        readReplicaUrlKey: ""
 
       # Optional read-replica routing. When set, the proxy sends read-only
       # queries (find_*, count, group_by, query_raw/_first) to this URL while
