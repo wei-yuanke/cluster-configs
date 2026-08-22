@@ -48,6 +48,6 @@ resources:
   - litellm
   # - gatekeeper
   # - hindsight
-  # - apisix
+  - apisix
   # - n8n
   # - ragflow
