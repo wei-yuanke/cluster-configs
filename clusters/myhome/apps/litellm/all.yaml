@@ -236,10 +236,7 @@ spec:
       #  Kubernetes cluster.
       # TODO: Stackgres deployment currently unsupported
       useStackgresOperator: false
-
-      # Use the Postgres Helm chart to create a single node, stand alone postgres
-      #  instance.  See the "postgresql" top level key for additional configuration.
-      deployStandalone: true
+      deployStandalone: false
 
     # Redis is the proxy's coordination store: cross-pod tpm/rpm rate limits, spend
     # tracking, and the pod lock manager. Enabling this deploys the bundled Redis
