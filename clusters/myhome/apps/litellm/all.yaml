@@ -77,7 +77,7 @@ spec:
       logLevel: DEBUG
       extraEnv:
       - name: LITELLM_BASE_PATH
-        value: ""
+        value: "/litellm"
       backendUrl: "http://litellm-litellm-gateway.ai.svc.cluster.local:4000/api"
       service:
         type: LoadBalancer
