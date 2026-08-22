@@ -44,18 +44,6 @@ spec:
       #     matchLabels:
       #       app: litellm
 
-    # At the time of writing, the litellm docker image requires write access to the
-    #  filesystem on startup so that prisma can install some dependencies.
-    podSecurityContext: {}
-    securityContext:
-      {}
-      # capabilities:
-      #   drop:
-      #     - ALL
-      # readOnlyRootFilesystem: false
-      # runAsNonRoot: true
-      # runAsUser: 1000
-
     # A list of Kubernetes Secret objects that will be exported to the LiteLLM proxy
     #  pod as environment variables.  These secrets can then be referenced in the
     #  configuration file (or "litellm" ConfigMap) with `os.environ/<Env Var Name>`
