@@ -23,7 +23,7 @@ spec:
       type: LoadBalancer
     ingress-controller:
       enabled: true
-    replicaCount: 2
+    replicaCount: 1
     metrics:
       serviceMonitor:
         enabled: true
