@@ -224,19 +224,9 @@ spec:
       disableSchemaUpdate: false
       resources:
         requests:
-          cpu: 3
-    # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
-    # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
-    # any `envFrom:` source. If you currently source LITELLM_LOG from an
-    # environmentSecret or environmentConfigMap, set `logLevel: ""` here to
-    # disable injection — otherwise this value silently overrides your secret /
-    # configmap entry.
-    #
-    # Setting LITELLM_LOG inside `envVars:` below also wins: the template skips
-    # this injection entirely when envVars already defines LITELLM_LOG.
-    logLevel: INFO
+          cpu: 2
+    logLevel: DEBUG
 
-    # Additional environment variables to be added to the deployment as a map of key-value pairs
     envVars: {}
 
     # USE_DDTRACE: "true"
@@ -252,21 +242,6 @@ spec:
     #   value: EXTRA_ENV_VAR_VALUE
     # Additional Kubernetes resources to deploy with litellm
     extraResources: []
-
-    # - apiVersion: v1
-    #   kind: ConfigMap
-    #   metadata:
-    #     name: my-extra-config
-    #   data:
-    #     foo: bar
-    # Pod Disruption Budget
-    pdb:
-      enabled: false
-      # Set exactly one of the following. If both are set, minAvailable takes precedence.
-      minAvailable: null # e.g. "50%" or 1
-      maxUnavailable: null # e.g. 1 or "20%"
-      annotations: {}
-      labels: {}
 
     serviceMonitor:
       enabled: false
