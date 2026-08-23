@@ -43,7 +43,7 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./charts/litellm-helm-1.98.0.tgz
+      chart: ./charts/litellm-helm-1.97.0.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
