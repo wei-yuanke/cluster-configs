@@ -227,32 +227,13 @@ spec:
         enabled: true
 
     migrationJob:
-      enabled: true # Enable or disable the schema migration Job
-      retries: 3 # Number of retries for the Job in case of failure
-      backoffLimit: 4 # Backoff limit for Job restarts
-      disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
-      # Optional service account for the migration job.
-      # Only used when migrationJob.hooks.helm.enabled=true and serviceAccount.create=true.
-      # In that case, pre-install/pre-upgrade hooks run before normal resources, so this defaults to "default".
-      serviceAccountName: ""
-      annotations: {}
-      ttlSecondsAfterFinished: 120
+      enabled: true
+      retries: 3
+      backoffLimit: 4
+      disableSchemaUpdate: false
       resources:
         requests:
           cpu: 3
-      #  Unset by default. This job runs the database migration and exits, so it does not
-      #  need the steady-state headroom the proxy does; size it from your own migration
-      #  runs rather than from the proxy figures above.
-      extraContainers: []
-      extraInitContainers: []
-
-      # Hook configuration
-      hooks:
-        argocd:
-          enabled: true
-        helm:
-          enabled: false
-
     # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
     # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
     # any `envFrom:` source. If you currently source LITELLM_LOG from an
