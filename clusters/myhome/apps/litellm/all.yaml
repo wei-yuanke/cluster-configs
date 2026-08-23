@@ -226,7 +226,6 @@ spec:
         # `coordination_redis` block you define yourself in `proxy_config` always wins
         enabled: true
 
-    # Prisma migration job settings
     migrationJob:
       enabled: true # Enable or disable the schema migration Job
       retries: 3 # Number of retries for the Job in case of failure
@@ -238,7 +237,9 @@ spec:
       serviceAccountName: ""
       annotations: {}
       ttlSecondsAfterFinished: 120
-      resources: {}
+      resources:
+        requests:
+          cpu: 3
       #  Unset by default. This job runs the database migration and exits, so it does not
       #  need the steady-state headroom the proxy does; size it from your own migration
       #  runs rather than from the proxy figures above.
