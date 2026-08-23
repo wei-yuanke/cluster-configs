@@ -102,16 +102,7 @@ spec:
     masterkeySecretName: "litellm-master-key-secret"
     masterkeySecretKey: "master-key"
     proxyConfigMap:
-      # when true, creates a new configmap
       create: true
-      # if create is false and name is set, use existing ConfigMap
-      # create: false
-      # name: ""
-      # key: "config.yaml"
-
-    # The elements within proxy_config are rendered as config.yaml for the proxy
-    #  Examples: https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml
-    #  Reference: https://docs.litellm.ai/docs/proxy/configs
     proxy_config:
       model_list:
         - model_name: qwen3.6:35b
