@@ -216,10 +216,8 @@ spec:
       resources:
         requests:
           cpu: 2
-    logLevel: DEBUG
-
+    logLevel: INFO
     envVars: {}
-
     # USE_DDTRACE: "true"
     # Additional environment variables to be added to the deployment as a list of k8s env vars
     extraEnvVars: {}
