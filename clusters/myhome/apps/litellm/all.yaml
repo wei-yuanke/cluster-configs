@@ -25,15 +25,15 @@ spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
   storage:
     size: 10Gi
-# ---
-# apiVersion: v1
-# kind: Secret
-# metadata:
-#   name: litellm-master-key-secret
-#   namespace: ai
-# type: Opaque
-# stringData:
-#   master-key: "masterkey"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: litellm-master-key-secret
+  namespace: ai
+type: Opaque
+stringData:
+  master-key: "masterkey"
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -131,26 +131,8 @@ spec:
 
     # masterkey: changeit
 
-    # if set, use this secret for the master key; otherwise, autogenerate a new one
-    masterkeySecretName: ""
-
-    # if set, use this secret key for the master key; otherwise, use the default key
-    masterkeySecretKey: ""
-
-    # Optional: enterprise billable-request metering. When enabled, the proxy counts
-    # successful requests to inference, MCP, and A2A endpoints and pushes them to
-    # LiteLLM's collector over mutual TLS. Requires an enterprise license.
-    # The client certificate identifies the deployment, so it is mounted read-only
-    # from an existing Secret and never passed through the environment.
-    billingMetrics:
-      enabled: false
-      endpoint: https://telemetry.litellm.ai   # collector to push the counter to
-      secretName: litellm-billing-metrics-mtls # existing Secret holding tls.crt and tls.key
-      # Only for private or test collectors whose server certificate is not on the
-      # public web PKI. The production collector needs no CA override.
-      caSecretName: ""                         # existing Secret holding ca.crt
-      exportIntervalMs: ""                     # push cadence; the proxy defaults to 60000
-
+    masterkeySecretName: "litellm-master-key-secret"
+    masterkeySecretKey: "master-key"
     proxyConfigMap:
       # when true, creates a new configmap
       create: true
@@ -175,57 +157,7 @@ spec:
             api_base: https://exampleopenaiendpoint-production.up.railway.app/
       general_settings:
         master_key: os.environ/PROXY_MASTER_KEY
-
-    resources:
-      {}
-      # Unset by default so the chart installs on small clusters such as Minikube, and so an
-      # upgrade never leaves a running pod Pending. Production deployments should set these.
-      # A proxy at DB-connected steady state needs about 1 CPU and 4Gi of memory per worker;
-      # sizing below that gets the pod OOMKilled once traffic and DB connections ramp up.
-      # Scale both figures with --num_workers, then uncomment the lines below and remove the
-      # curly braces after 'resources:'. See "Recommended Machine Specifications" in
-      # https://docs.litellm.ai/docs/proxy/prod.
-      # requests:
-      #   cpu: "1"
-      #   memory: 4Gi
-      # limits:
-      #   cpu: "1"
-      #   memory: 4Gi
-
-    # Autoscaling with keda is mutually exclusive with hpa
-    keda:
-      enabled: false
-      minReplicas: 1
-      maxReplicas: 100
-      pollingInterval: 30
-      cooldownPeriod: 300
-      # fallback:
-      #   failureThreshold: 3
-      #   replicas: 11
-      restoreToOriginalReplicaCount: false
-      scaledObject:
-        annotations: {}
-      triggers: []
-      # - type: prometheus
-      #   metadata:
-      #     serverAddress: http://<prometheus-host>:9090
-      #     metricName: http_requests_total
-      #     threshold: '100'
-      #     query: sum(rate(http_requests_total{deployment="my-deployment"}[2m]))
-      behavior: {}
-      # scaleDown:
-      #   stabilizationWindowSeconds: 300
-      #   policies:
-      #   - type: Pods
-      #     value: 1
-      #     periodSeconds: 180
-      # scaleUp:
-      #   stabilizationWindowSeconds: 300
-      #   policies:
-      #   - type: Pods
-      #     value: 2
-      #     periodSeconds: 60
-
+    resources: {}
     # Additional volumes on the output Deployment definition.
     volumes: []
     # - name: foo
