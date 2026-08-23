@@ -50,9 +50,10 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    global:
+      imageRegistry: "docker.m.daocloud.io"
     replicaCount: 1
     # numWorkers: 2
-
     image:
       # Use "ghcr.io/berriai/litellm-database" for optimized image with database
       repository: ghcr.io/berriai/litellm-database
@@ -352,8 +353,6 @@ spec:
 
 
 
-#     global:
-#       imageRegistry: "docker.m.daocloud.io"
 #     replicaCount: 1
 #     numWorkers: 1
 #     image:
