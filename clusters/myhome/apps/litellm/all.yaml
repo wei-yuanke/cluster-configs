@@ -52,7 +52,7 @@ spec:
   values:
     global:
       imageRegistry: "docker.m.daocloud.io"
-    replicaCount: 2
+    replicaCount: 1
     numWorkers: 5
     image:
       repository: ghcr.io/berriai/litellm-database
