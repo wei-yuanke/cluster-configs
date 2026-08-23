@@ -17,33 +17,9 @@ spec:
     replicaCount: 1
     # numWorkers: 2
     image:
-      # Use "ghcr.io/berriai/litellm-database" for optimized image with database
       repository: ghcr.io/berriai/litellm-database
-      pullPolicy: Always
-      # Overrides the image tag whose default is the chart appVersion.
-      # tag: "latest"
-      tag: ""
-    serviceAccount:
-      # Specifies whether a service account should be created
-      create: false
-      # Automatically mount a ServiceAccount's API credentials?
-      automount: true
-      # Annotations to add to the service account
-      annotations: {}
-      # The name of the service account to use.
-      # If not set and create is true, a name is generated using the fullname template
-      name: ""
-
-    terminationGracePeriodSeconds: 90
-    topologySpreadConstraints:
-      []
-      # - maxSkew: 1
-      #   topologyKey: kubernetes.io/hostname
-      #   whenUnsatisfiable: DoNotSchedule
-      #   labelSelector:
-      #     matchLabels:
-      #       app: litellm
-
+      pullPolicy: IfNotPresent
+      tag: "v1.98.0"
     # A list of Kubernetes Secret objects that will be exported to the LiteLLM proxy
     #  pod as environment variables.  These secrets can then be referenced in the
     #  configuration file (or "litellm" ConfigMap) with `os.environ/<Env Var Name>`
@@ -59,7 +35,7 @@ spec:
       # - litellm-env-configmap
 
     service:
-      type: ClusterIP
+      type: LoadBalancer
       port: 4000
       # If service type is `LoadBalancer` you can
       # optionally specify loadBalancerClass
