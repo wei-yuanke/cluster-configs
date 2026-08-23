@@ -25,7 +25,6 @@ spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
   storage:
     size: 10Gi
-
 # ---
 # apiVersion: helm.toolkit.fluxcd.io/v2
 # kind: HelmRelease
@@ -35,7 +34,7 @@ spec:
 # spec:
 #   chart:
 #     spec:
-#       chart: ./charts/litellm-helm-1.97.0.tgz
+#       chart: ./charts/litellm-helm-1.98.0.tgz
 #       sourceRef:
 #         kind: GitRepository
 #         name: cluster-configs-repo
@@ -282,83 +281,83 @@ spec:
 #         # - test-namespace
 
 
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: litellm-master-key-secret
-  namespace: ai
-type: Opaque
-stringData:
-  master-key: "masterkey"
----
-apiVersion: helm.toolkit.fluxcd.io/v2
-kind: HelmRelease
-metadata:
-  name: litellm
-  namespace: ai
-spec:
-  chart:
-    spec:
-      chart: ./charts/litellm-1.98.0.tgz
-      sourceRef:
-        kind: GitRepository
-        name: cluster-configs-repo
-        namespace: flux
-  interval: 10m
-  values:
-    migrationJob:
-      enabled: true
-      backoffLimit: 4
-    ingress:
-      enabled: true
-      className: "apisix"
-      host: "litellm.local"
-    masterKey:
-      secretName: litellm-master-key-secret
-      secretKey: master-key
-    database:
-      writer:
-        host: "litellm-db-rw.ai.svc.cluster.local"
-        port: 5432
-        dbname: "litellm"
-        useIAMAuth: false
-        passwordSecret:
-          name: litellm-db-secret
-          usernameKey: username
-          passwordKey: password
-    redis:
-      cluster: false
-#       host: ""
-#       port: 6379
-#       passwordSecret:
-#         name: ""
-#         passwordKey: password
-    gateway:
-      enabled: true
-      logLevel: DEBUG
-      numWorkers: 1
-      extraEnv: []
-      config:
-        create: true
-        proxy_config: {}
-      service:
-        type: ClusterIP
-        port: 4000
-      hpa:
-        enabled: false
-    backend:
-      enabled: true
-      logLevel: DEBUG
-      extraEnv: []
-      service:
-        type: ClusterIP
-        port: 4001
-      hpa:
-        enabled: false
-    ui:
-      enabled: true
-      logLevel: DEBUG
+# ---
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: litellm-master-key-secret
+#   namespace: ai
+# type: Opaque
+# stringData:
+#   master-key: "masterkey"
+# ---
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: litellm
+#   namespace: ai
+# spec:
+#   chart:
+#     spec:
+#       chart: ./charts/litellm-1.98.0.tgz
+#       sourceRef:
+#         kind: GitRepository
+#         name: cluster-configs-repo
+#         namespace: flux
+#   interval: 10m
+#   values:
+#     migrationJob:
+#       enabled: true
+#       backoffLimit: 4
+#     ingress:
+#       enabled: true
+#       className: "apisix"
+#       host: "litellm.local"
+#     masterKey:
+#       secretName: litellm-master-key-secret
+#       secretKey: master-key
+#     database:
+#       writer:
+#         host: "litellm-db-rw.ai.svc.cluster.local"
+#         port: 5432
+#         dbname: "litellm"
+#         useIAMAuth: false
+#         passwordSecret:
+#           name: litellm-db-secret
+#           usernameKey: username
+#           passwordKey: password
+#     redis:
+#       cluster: false
+# #       host: ""
+# #       port: 6379
+# #       passwordSecret:
+# #         name: ""
+# #         passwordKey: password
+#     gateway:
+#       enabled: true
+#       logLevel: DEBUG
+#       numWorkers: 1
+#       extraEnv: []
+#       config:
+#         create: true
+#         proxy_config: {}
+#       service:
+#         type: ClusterIP
+#         port: 4000
+#       hpa:
+#         enabled: false
+#     backend:
+#       enabled: true
+#       logLevel: DEBUG
+#       extraEnv: []
+#       service:
+#         type: ClusterIP
+#         port: 4001
+#       hpa:
+#         enabled: false
+#     ui:
+#       enabled: true
+#       logLevel: DEBUG
 #       # extraEnv:
 #       # - name: LITELLM_BASE_PATH
 #       #   value: "/litellm"
