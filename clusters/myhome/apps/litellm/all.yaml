@@ -115,26 +115,8 @@ spec:
         passwordKey: password
       useStackgresOperator: false
       deployStandalone: false
-    # Redis is the proxy's coordination store: cross-pod tpm/rpm rate limits, spend
-    # tracking, and the pod lock manager. Enabling this deploys the bundled Redis
-    # subchart, wires REDIS_HOST / REDIS_PORT / REDIS_PASSWORD into the proxy, and
-    # renders a `general_settings.coordination_redis` block into the proxy config.
-    #
-    # To point at an existing Redis instead, leave `enabled: false` and pass a
-    # secret for REDIS_HOST, REDIS_PORT, REDIS_PASSWORD or REDIS_URL; the proxy
-    # falls back to those env vars for coordination. Set `cache: true` in the proxy
-    # config only if you also want LLM response caching, which is independent of
-    # coordination
-    #
-    # When `redis.sentinel.enabled` is set, the coordination block is rendered with
-    # `sentinel_nodes` and `service_name` (from `redis.sentinel.masterSet`) instead
-    # of host/port, because a plain Redis client cannot talk to the sentinel port
-    #
-    # The image repositories carry the same bitnamilegacy repoint as postgresql
-    # above; the versioned tags the subchart ships with are gone from
-    # docker.io/bitnami
     redis:
-      enabled: false
+      enabled: true
       architecture: standalone
       image:
         repository: bitnamilegacy/redis
@@ -160,11 +142,7 @@ spec:
           repository: bitnamilegacy/kubectl
           tag: 1.29.2-debian-12-r3
       coordination:
-        # Set to false to keep the bundled Redis for response caching only and leave
-        # `general_settings.coordination_redis` out of the rendered config. A
-        # `coordination_redis` block you define yourself in `proxy_config` always wins
         enabled: true
-
     migrationJob:
       enabled: true
       retries: 3
@@ -176,53 +154,9 @@ spec:
     logLevel: INFO
     envVars:
       STORE_MODEL_IN_DB: "true"
-    # USE_DDTRACE: "true"
-    # Additional environment variables to be added to the deployment as a list of k8s env vars
     extraEnvVars: {}
-
-    # if you want to override the container command, you can do so here
-    command: {}
-    # if you want to override the container args, you can do so here
-    args: {}
-
-    # - name: EXTRA_ENV_VAR
-    #   value: EXTRA_ENV_VAR_VALUE
-    # Additional Kubernetes resources to deploy with litellm
-    extraResources: []
-
     serviceMonitor:
-      enabled: false
-      labels:
-        {}
-        # test: test
-      annotations:
-        {}
-        # kubernetes.io/test: test
-      interval: 15s
-      scrapeTimeout: 10s
-      relabelings: []
-      # - targetLabel: __meta_kubernetes_pod_node_name
-      #   replacement: $1
-      #   action: replace
-      namespaceSelector:
-        matchNames: []
-        # - test-namespace
-
-
-
-
-#     proxy_config:
-#       general_settings:
-
-#     volumes: []
-#     # - name: foo
-#     #   secret:
-#     #     secretName: mysecret
-#     #     optional: false
-#     envVars:
-#       STORE_MODEL_IN_DB: "false"
-#     serviceMonitor:
-#       enabled: true
+      enabled: true
 
 
 # ---
