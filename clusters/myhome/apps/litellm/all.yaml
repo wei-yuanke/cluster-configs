@@ -217,7 +217,8 @@ spec:
         requests:
           cpu: 2
     logLevel: INFO
-    envVars: {}
+    envVars:
+      STORE_MODEL_IN_DB: "true"
     # USE_DDTRACE: "true"
     # Additional environment variables to be added to the deployment as a list of k8s env vars
     extraEnvVars: {}
