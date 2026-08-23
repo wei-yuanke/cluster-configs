@@ -95,16 +95,7 @@ spec:
       exportIntervalMs: ""                     # push cadence; the proxy defaults to 60000
 
     proxyConfigMap:
-      # when true, creates a new configmap
       create: true
-      # if create is false and name is set, use existing ConfigMap
-      # create: false
-      # name: ""
-      # key: "config.yaml"
-
-    # The elements within proxy_config are rendered as config.yaml for the proxy
-    #  Examples: https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml
-    #  Reference: https://docs.litellm.ai/docs/proxy/configs
     proxy_config:
       model_list:
         - model_name: qwen3.6:35b
@@ -195,30 +186,11 @@ spec:
         # `general_settings.coordination_redis` out of the rendered config. A
         # `coordination_redis` block you define yourself in `proxy_config` always wins
         enabled: true
-
-    # Prisma migration job settings
     migrationJob:
       enabled: true # Enable or disable the schema migration Job
       retries: 3 # Number of retries for the Job in case of failure
       backoffLimit: 4 # Backoff limit for Job restarts
       disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
-      # Optional service account for the migration job.
-      # Only used when migrationJob.hooks.helm.enabled=true and serviceAccount.create=true.
-      # In that case, pre-install/pre-upgrade hooks run before normal resources, so this defaults to "default".
-      serviceAccountName: ""
-      annotations: {}
-      ttlSecondsAfterFinished: 120
-      resources: {}
-      #  Unset by default. This job runs the database migration and exits, so it does not
-      #  need the steady-state headroom the proxy does; size it from your own migration
-      #  runs rather than from the proxy figures above.
-      extraContainers: []
-      extraInitContainers: []
-      hooks:
-        argocd:
-          enabled: false
-        helm:
-          enabled: false
 
     # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
     # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
