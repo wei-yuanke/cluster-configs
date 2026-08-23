@@ -114,15 +114,11 @@ spec:
     #  Reference: https://docs.litellm.ai/docs/proxy/configs
     proxy_config:
       model_list:
-        - model_name: gpt-3.5-turbo
+        - model_name: qwen3.6:35b
           litellm_params:
-            model: gpt-3.5-turbo
-            api_key: eXaMpLeOnLy
-        - model_name: fake-openai-endpoint
-          litellm_params:
-            model: openai/fake
-            api_key: fake-key
-            api_base: https://exampleopenaiendpoint-production.up.railway.app/
+            model: qwen3.6:35b
+            api_key: "fake"
+            api_base: http://192.168.3.98:11434/v1
       general_settings:
         master_key: os.environ/PROXY_MASTER_KEY
     resources: {}
@@ -320,21 +316,9 @@ spec:
 
 
 
-#     replicaCount: 1
-#     numWorkers: 1
-#     image:
-#       repository: ghcr.io/berriai/litellm-database
-#       pullPolicy: IfNotPresent
-#       tag: "v1.97.0"
 #     proxyConfigMap:
 #       create: true
 #     proxy_config:
-#       model_list:
-#         - model_name: qwen3.6:35b
-#           litellm_params:
-#             model: qwen3.6:35b
-#             api_key: "fake"
-#             api_base: http://192.168.3.98:11434/v1
 #       general_settings:
 #         store_model_in_db: false
 #         master_key: os.environ/PROXY_MASTER_KEY
