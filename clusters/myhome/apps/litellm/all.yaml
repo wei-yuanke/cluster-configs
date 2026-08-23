@@ -1,257 +1,257 @@
----
-apiVersion: helm.toolkit.fluxcd.io/v2
-kind: HelmRelease
-metadata:
-  name: litellm
-  namespace: ai
-spec:
-  chart:
-    spec:
-      chart: ./charts/litellm-helm-1.97.0.tgz
-      sourceRef:
-        kind: GitRepository
-        name: cluster-configs-repo
-        namespace: flux
-  interval: 10m
-  values:
-    replicaCount: 2
-    numWorkers: 5
-    image:
-      repository: ghcr.io/berriai/litellm-database
-      pullPolicy: IfNotPresent
-      tag: "v1.97.0"
-    service:
-      type: LoadBalancer
-      port: 4000
-      # If service type is `LoadBalancer` you can
-      # optionally specify loadBalancerClass
-      # loadBalancerClass: tailscale
-    ingress:
-      enabled: false
-      className: "nginx"
-      labels: {}
-      annotations:
-        {}
-        # kubernetes.io/ingress.class: nginx
-        # kubernetes.io/tls-acme: "true"
-      hosts:
-        - host: api.example.local
-          paths:
-            - path: /
-              pathType: ImplementationSpecific
-      tls: []
-      #  - secretName: chart-example-tls
-      #    hosts:
-      #      - chart-example.local
+# ---
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: litellm
+#   namespace: ai
+# spec:
+#   chart:
+#     spec:
+#       chart: ./charts/litellm-helm-1.97.0.tgz
+#       sourceRef:
+#         kind: GitRepository
+#         name: cluster-configs-repo
+#         namespace: flux
+#   interval: 10m
+#   values:
+#     replicaCount: 2
+#     numWorkers: 5
+#     image:
+#       repository: ghcr.io/berriai/litellm-database
+#       pullPolicy: IfNotPresent
+#       tag: "v1.97.0"
+#     service:
+#       type: LoadBalancer
+#       port: 4000
+#       # If service type is `LoadBalancer` you can
+#       # optionally specify loadBalancerClass
+#       # loadBalancerClass: tailscale
+#     ingress:
+#       enabled: false
+#       className: "nginx"
+#       labels: {}
+#       annotations:
+#         {}
+#         # kubernetes.io/ingress.class: nginx
+#         # kubernetes.io/tls-acme: "true"
+#       hosts:
+#         - host: api.example.local
+#           paths:
+#             - path: /
+#               pathType: ImplementationSpecific
+#       tls: []
+#       #  - secretName: chart-example-tls
+#       #    hosts:
+#       #      - chart-example.local
 
-    # masterkey: changeit
-    # if set, use this secret for the master key; otherwise, autogenerate a new one
-    masterkeySecretName: ""
-    masterkeySecretKey: ""
+#     # masterkey: changeit
+#     # if set, use this secret for the master key; otherwise, autogenerate a new one
+#     masterkeySecretName: ""
+#     masterkeySecretKey: ""
 
-    # Optional: enterprise billable-request metering. When enabled, the proxy counts
-    # successful requests to inference, MCP, and A2A endpoints and pushes them to
-    # LiteLLM's collector over mutual TLS. Requires an enterprise license.
-    # The client certificate identifies the deployment, so it is mounted read-only
-    # from an existing Secret and never passed through the environment.
-    billingMetrics:
-      enabled: false
-      endpoint: https://telemetry.litellm.ai   # collector to push the counter to
-      secretName: litellm-billing-metrics-mtls # existing Secret holding tls.crt and tls.key
-      # Only for private or test collectors whose server certificate is not on the
-      # public web PKI. The production collector needs no CA override.
-      caSecretName: ""                         # existing Secret holding ca.crt
-      exportIntervalMs: ""                     # push cadence; the proxy defaults to 60000
+#     # Optional: enterprise billable-request metering. When enabled, the proxy counts
+#     # successful requests to inference, MCP, and A2A endpoints and pushes them to
+#     # LiteLLM's collector over mutual TLS. Requires an enterprise license.
+#     # The client certificate identifies the deployment, so it is mounted read-only
+#     # from an existing Secret and never passed through the environment.
+#     billingMetrics:
+#       enabled: false
+#       endpoint: https://telemetry.litellm.ai   # collector to push the counter to
+#       secretName: litellm-billing-metrics-mtls # existing Secret holding tls.crt and tls.key
+#       # Only for private or test collectors whose server certificate is not on the
+#       # public web PKI. The production collector needs no CA override.
+#       caSecretName: ""                         # existing Secret holding ca.crt
+#       exportIntervalMs: ""                     # push cadence; the proxy defaults to 60000
 
-    proxyConfigMap:
-      # when true, creates a new configmap
-      create: true
-      # if create is false and name is set, use existing ConfigMap
-      # create: false
-      # name: ""
-      # key: "config.yaml"
+#     proxyConfigMap:
+#       # when true, creates a new configmap
+#       create: true
+#       # if create is false and name is set, use existing ConfigMap
+#       # create: false
+#       # name: ""
+#       # key: "config.yaml"
 
-    # The elements within proxy_config are rendered as config.yaml for the proxy
-    #  Examples: https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml
-    #  Reference: https://docs.litellm.ai/docs/proxy/configs
-    proxy_config:
-      model_list:
-        - model_name: qwen3.6:35b
-          litellm_params:
-            model: qwen3.6:35b
-            api_key: "fake"
-            api_base: http://192.168.3.98:11434/v1
-      general_settings:
-        master_key: os.environ/PROXY_MASTER_KEY
-    resources:
-      {}
-      # Unset by default so the chart installs on small clusters such as Minikube, and so an
-      # upgrade never leaves a running pod Pending. Production deployments should set these.
-      # A proxy at DB-connected steady state needs about 1 CPU and 4Gi of memory per worker;
-      # sizing below that gets the pod OOMKilled once traffic and DB connections ramp up.
-      # Scale both figures with --num_workers, then uncomment the lines below and remove the
-      # curly braces after 'resources:'. See "Recommended Machine Specifications" in
-      # https://docs.litellm.ai/docs/proxy/prod.
-      # requests:
-      #   cpu: "1"
-      #   memory: 4Gi
-      # limits:
-      #   cpu: "1"
-      #   memory: 4Gi
-    autoscaling:
-      enabled: false
-    keda:
-      enabled: false
-    # Additional volumes on the output Deployment definition.
-    volumes: []
-    # - name: foo
-    #   secret:
-    #     secretName: mysecret
-    #     optional: false
+#     # The elements within proxy_config are rendered as config.yaml for the proxy
+#     #  Examples: https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml
+#     #  Reference: https://docs.litellm.ai/docs/proxy/configs
+#     proxy_config:
+#       model_list:
+#         - model_name: qwen3.6:35b
+#           litellm_params:
+#             model: qwen3.6:35b
+#             api_key: "fake"
+#             api_base: http://192.168.3.98:11434/v1
+#       general_settings:
+#         master_key: os.environ/PROXY_MASTER_KEY
+#     resources:
+#       {}
+#       # Unset by default so the chart installs on small clusters such as Minikube, and so an
+#       # upgrade never leaves a running pod Pending. Production deployments should set these.
+#       # A proxy at DB-connected steady state needs about 1 CPU and 4Gi of memory per worker;
+#       # sizing below that gets the pod OOMKilled once traffic and DB connections ramp up.
+#       # Scale both figures with --num_workers, then uncomment the lines below and remove the
+#       # curly braces after 'resources:'. See "Recommended Machine Specifications" in
+#       # https://docs.litellm.ai/docs/proxy/prod.
+#       # requests:
+#       #   cpu: "1"
+#       #   memory: 4Gi
+#       # limits:
+#       #   cpu: "1"
+#       #   memory: 4Gi
+#     autoscaling:
+#       enabled: false
+#     keda:
+#       enabled: false
+#     # Additional volumes on the output Deployment definition.
+#     volumes: []
+#     # - name: foo
+#     #   secret:
+#     #     secretName: mysecret
+#     #     optional: false
 
-    # Additional volumeMounts on the output Deployment definition.
-    volumeMounts: []
-    # - name: foo
-    #   mountPath: "/etc/foo"
-    #   readOnly: true
+#     # Additional volumeMounts on the output Deployment definition.
+#     volumeMounts: []
+#     # - name: foo
+#     #   mountPath: "/etc/foo"
+#     #   readOnly: true
 
-    nodeSelector: {}
-    tolerations: []
-    affinity: {}
-    db:
-      useExisting: true
-      endpoint: litellm-rw.ai.svc.cluster.local
-      database: litellm
-      url: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@$(DATABASE_HOST)/$(DATABASE_NAME)
-      secret:
-        name: litellm-db-secret
-        usernameKey: username
-        passwordKey: password
-      useStackgresOperator: false
-      deployStandalone: false
+#     nodeSelector: {}
+#     tolerations: []
+#     affinity: {}
+#     db:
+#       useExisting: true
+#       endpoint: litellm-rw.ai.svc.cluster.local
+#       database: litellm
+#       url: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@$(DATABASE_HOST)/$(DATABASE_NAME)
+#       secret:
+#         name: litellm-db-secret
+#         usernameKey: username
+#         passwordKey: password
+#       useStackgresOperator: false
+#       deployStandalone: false
 
-    # Redis is the proxy's coordination store: cross-pod tpm/rpm rate limits, spend
-    # tracking, and the pod lock manager. Enabling this deploys the bundled Redis
-    # subchart, wires REDIS_HOST / REDIS_PORT / REDIS_PASSWORD into the proxy, and
-    # renders a `general_settings.coordination_redis` block into the proxy config.
-    #
-    # To point at an existing Redis instead, leave `enabled: false` and pass a
-    # secret for REDIS_HOST, REDIS_PORT, REDIS_PASSWORD or REDIS_URL; the proxy
-    # falls back to those env vars for coordination. Set `cache: true` in the proxy
-    # config only if you also want LLM response caching, which is independent of
-    # coordination
-    #
-    # When `redis.sentinel.enabled` is set, the coordination block is rendered with
-    # `sentinel_nodes` and `service_name` (from `redis.sentinel.masterSet`) instead
-    # of host/port, because a plain Redis client cannot talk to the sentinel port
-    #
-    # The image repositories carry the same bitnamilegacy repoint as postgresql
-    # above; the versioned tags the subchart ships with are gone from
-    # docker.io/bitnami
-    redis:
-      enabled: false
-      architecture: standalone
-      image:
-        repository: docker.m.daocloud.io/bitnamilegacy/redis
-        tag: 7.2.4-debian-12-r9
-      sentinel:
-        image:
-          repository: docker.m.daocloud.io/bitnamilegacy/redis-sentinel
-          tag: 7.2.4-debian-12-r7
-      metrics:
-        image:
-          repository: docker.m.daocloud.io/bitnamilegacy/redis-exporter
-          tag: 1.58.0-debian-12-r4
-      volumePermissions:
-        image:
-          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
-          tag: 12-debian-12-r16
-      sysctl:
-        image:
-          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
-          tag: 12-debian-12-r16
-      kubectl:
-        image:
-          repository: docker.m.daocloud.io/bitnamilegacy/kubectl
-          tag: 1.29.2-debian-12-r3
-      coordination:
-        # Set to false to keep the bundled Redis for response caching only and leave
-        # `general_settings.coordination_redis` out of the rendered config. A
-        # `coordination_redis` block you define yourself in `proxy_config` always wins
-        enabled: true
+#     # Redis is the proxy's coordination store: cross-pod tpm/rpm rate limits, spend
+#     # tracking, and the pod lock manager. Enabling this deploys the bundled Redis
+#     # subchart, wires REDIS_HOST / REDIS_PORT / REDIS_PASSWORD into the proxy, and
+#     # renders a `general_settings.coordination_redis` block into the proxy config.
+#     #
+#     # To point at an existing Redis instead, leave `enabled: false` and pass a
+#     # secret for REDIS_HOST, REDIS_PORT, REDIS_PASSWORD or REDIS_URL; the proxy
+#     # falls back to those env vars for coordination. Set `cache: true` in the proxy
+#     # config only if you also want LLM response caching, which is independent of
+#     # coordination
+#     #
+#     # When `redis.sentinel.enabled` is set, the coordination block is rendered with
+#     # `sentinel_nodes` and `service_name` (from `redis.sentinel.masterSet`) instead
+#     # of host/port, because a plain Redis client cannot talk to the sentinel port
+#     #
+#     # The image repositories carry the same bitnamilegacy repoint as postgresql
+#     # above; the versioned tags the subchart ships with are gone from
+#     # docker.io/bitnami
+#     redis:
+#       enabled: false
+#       architecture: standalone
+#       image:
+#         repository: docker.m.daocloud.io/bitnamilegacy/redis
+#         tag: 7.2.4-debian-12-r9
+#       sentinel:
+#         image:
+#           repository: docker.m.daocloud.io/bitnamilegacy/redis-sentinel
+#           tag: 7.2.4-debian-12-r7
+#       metrics:
+#         image:
+#           repository: docker.m.daocloud.io/bitnamilegacy/redis-exporter
+#           tag: 1.58.0-debian-12-r4
+#       volumePermissions:
+#         image:
+#           repository: docker.m.daocloud.io/bitnamilegacy/os-shell
+#           tag: 12-debian-12-r16
+#       sysctl:
+#         image:
+#           repository: docker.m.daocloud.io/bitnamilegacy/os-shell
+#           tag: 12-debian-12-r16
+#       kubectl:
+#         image:
+#           repository: docker.m.daocloud.io/bitnamilegacy/kubectl
+#           tag: 1.29.2-debian-12-r3
+#       coordination:
+#         # Set to false to keep the bundled Redis for response caching only and leave
+#         # `general_settings.coordination_redis` out of the rendered config. A
+#         # `coordination_redis` block you define yourself in `proxy_config` always wins
+#         enabled: true
 
-    # Prisma migration job settings
-    migrationJob:
-      enabled: true # Enable or disable the schema migration Job
-      retries: 3 # Number of retries for the Job in case of failure
-      backoffLimit: 4 # Backoff limit for Job restarts
-      disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
-      # Optional service account for the migration job.
-      # Only used when migrationJob.hooks.helm.enabled=true and serviceAccount.create=true.
-      # In that case, pre-install/pre-upgrade hooks run before normal resources, so this defaults to "default".
-      serviceAccountName: ""
-      annotations: {}
-      ttlSecondsAfterFinished: 120
-      resources: {}
-      #  Unset by default. This job runs the database migration and exits, so it does not
-      #  need the steady-state headroom the proxy does; size it from your own migration
-      #  runs rather than from the proxy figures above.
-      extraContainers: []
-      extraInitContainers: []
+#     # Prisma migration job settings
+#     migrationJob:
+#       enabled: true # Enable or disable the schema migration Job
+#       retries: 3 # Number of retries for the Job in case of failure
+#       backoffLimit: 4 # Backoff limit for Job restarts
+#       disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
+#       # Optional service account for the migration job.
+#       # Only used when migrationJob.hooks.helm.enabled=true and serviceAccount.create=true.
+#       # In that case, pre-install/pre-upgrade hooks run before normal resources, so this defaults to "default".
+#       serviceAccountName: ""
+#       annotations: {}
+#       ttlSecondsAfterFinished: 120
+#       resources: {}
+#       #  Unset by default. This job runs the database migration and exits, so it does not
+#       #  need the steady-state headroom the proxy does; size it from your own migration
+#       #  runs rather than from the proxy figures above.
+#       extraContainers: []
+#       extraInitContainers: []
 
-      # Hook configuration
-      hooks:
-        argocd:
-          enabled: true
-        helm:
-          enabled: false
+#       # Hook configuration
+#       hooks:
+#         argocd:
+#           enabled: true
+#         helm:
+#           enabled: false
 
-    # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
-    # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
-    # any `envFrom:` source. If you currently source LITELLM_LOG from an
-    # environmentSecret or environmentConfigMap, set `logLevel: ""` here to
-    # disable injection — otherwise this value silently overrides your secret /
-    # configmap entry.
-    #
-    # Setting LITELLM_LOG inside `envVars:` below also wins: the template skips
-    # this injection entirely when envVars already defines LITELLM_LOG.
-    logLevel: INFO
+#     # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
+#     # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
+#     # any `envFrom:` source. If you currently source LITELLM_LOG from an
+#     # environmentSecret or environmentConfigMap, set `logLevel: ""` here to
+#     # disable injection — otherwise this value silently overrides your secret /
+#     # configmap entry.
+#     #
+#     # Setting LITELLM_LOG inside `envVars:` below also wins: the template skips
+#     # this injection entirely when envVars already defines LITELLM_LOG.
+#     logLevel: INFO
 
-    # Additional environment variables to be added to the deployment as a map of key-value pairs
-    envVars:
-      STORE_MODEL_IN_DB: "true"
+#     # Additional environment variables to be added to the deployment as a map of key-value pairs
+#     envVars:
+#       STORE_MODEL_IN_DB: "true"
 
-    # USE_DDTRACE: "true"
-    # Additional environment variables to be added to the deployment as a list of k8s env vars
-    extraEnvVars: {}
+#     # USE_DDTRACE: "true"
+#     # Additional environment variables to be added to the deployment as a list of k8s env vars
+#     extraEnvVars: {}
 
-    # if you want to override the container command, you can do so here
-    command: {}
-    # if you want to override the container args, you can do so here
-    args: {}
+#     # if you want to override the container command, you can do so here
+#     command: {}
+#     # if you want to override the container args, you can do so here
+#     args: {}
 
-    # - name: EXTRA_ENV_VAR
-    #   value: EXTRA_ENV_VAR_VALUE
-    # Additional Kubernetes resources to deploy with litellm
-    extraResources: []
+#     # - name: EXTRA_ENV_VAR
+#     #   value: EXTRA_ENV_VAR_VALUE
+#     # Additional Kubernetes resources to deploy with litellm
+#     extraResources: []
 
-    serviceMonitor:
-      enabled: false
-      labels:
-        {}
-        # test: test
-      annotations:
-        {}
-        # kubernetes.io/test: test
-      interval: 15s
-      scrapeTimeout: 10s
-      relabelings: []
-      # - targetLabel: __meta_kubernetes_pod_node_name
-      #   replacement: $1
-      #   action: replace
-      namespaceSelector:
-        matchNames: []
-        # - test-namespace
+#     serviceMonitor:
+#       enabled: false
+#       labels:
+#         {}
+#         # test: test
+#       annotations:
+#         {}
+#         # kubernetes.io/test: test
+#       interval: 15s
+#       scrapeTimeout: 10s
+#       relabelings: []
+#       # - targetLabel: __meta_kubernetes_pod_node_name
+#       #   replacement: $1
+#       #   action: replace
+#       namespaceSelector:
+#         matchNames: []
+#         # - test-namespace
 
 
 
