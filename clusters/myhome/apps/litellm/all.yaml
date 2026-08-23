@@ -168,27 +168,27 @@ spec:
       enabled: true
       architecture: standalone
       image:
-        repository: docker.m.daocloud.io/bitnamilegacy/redis
+        repository: bitnamilegacy/redis
         tag: 7.2.4-debian-12-r9
       sentinel:
         image:
-          repository: docker.m.daocloud.io/bitnamilegacy/redis-sentinel
+          repository: bitnamilegacy/redis-sentinel
           tag: 7.2.4-debian-12-r7
       metrics:
         image:
-          repository: docker.m.daocloud.io/bitnamilegacy/redis-exporter
+          repository: bitnamilegacy/redis-exporter
           tag: 1.58.0-debian-12-r4
       volumePermissions:
         image:
-          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
+          repository: bitnamilegacy/os-shell
           tag: 12-debian-12-r16
       sysctl:
         image:
-          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
+          repository: bitnamilegacy/os-shell
           tag: 12-debian-12-r16
       kubectl:
         image:
-          repository: docker.m.daocloud.io/bitnamilegacy/kubectl
+          repository: bitnamilegacy/kubectl
           tag: 1.29.2-debian-12-r3
       coordination:
         # Set to false to keep the bundled Redis for response caching only and leave
