@@ -25,15 +25,15 @@ spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
   storage:
     size: 10Gi
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: litellm-master-key-secret
-  namespace: ai
-type: Opaque
-stringData:
-  master-key: "masterkey"
+# ---
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: litellm-master-key-secret
+#   namespace: ai
+# type: Opaque
+# stringData:
+#   master-key: "masterkey"
 # ---
 # apiVersion: helm.toolkit.fluxcd.io/v2
 # kind: HelmRelease
