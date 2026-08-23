@@ -105,6 +105,7 @@ spec:
       general_settings:
         store_model_in_db: true
         master_key: os.environ/PROXY_MASTER_KEY
+        proxy_config_reload_interval_seconds: 30
     resources: {}
     autoscaling:
       enabled: false
