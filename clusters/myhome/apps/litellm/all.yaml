@@ -111,31 +111,6 @@ spec:
       # optionally specify loadBalancerClass
       # loadBalancerClass: tailscale
 
-    # Probes for LiteLLM gateway container
-    livenessProbe:
-      path: /health/liveliness
-      initialDelaySeconds: 0
-      periodSeconds: 15
-      timeoutSeconds: 5
-      successThreshold: 1
-      failureThreshold: 5
-
-    readinessProbe:
-      path: /health/readiness
-      initialDelaySeconds: 0
-      periodSeconds: 10
-      timeoutSeconds: 5
-      successThreshold: 1
-      failureThreshold: 3
-
-    startupProbe:
-      path: /health/readiness
-      initialDelaySeconds: 0
-      periodSeconds: 10
-      timeoutSeconds: 5
-      successThreshold: 1
-      failureThreshold: 30
-
     ingress:
       enabled: false
       className: "nginx"
@@ -189,7 +164,6 @@ spec:
     #  Reference: https://docs.litellm.ai/docs/proxy/configs
     proxy_config:
       model_list:
-        # At least one model must exist for the proxy to start.
         - model_name: gpt-3.5-turbo
           litellm_params:
             model: gpt-3.5-turbo
@@ -217,14 +191,6 @@ spec:
       # limits:
       #   cpu: "1"
       #   memory: 4Gi
-
-    autoscaling:
-      enabled: false
-      minReplicas: 1
-      maxReplicas: 100
-      targetCPUUtilizationPercentage: 80
-      # targetMemoryUtilizationPercentage: 80
-      # behavior: {}
 
     # Autoscaling with keda is mutually exclusive with hpa
     keda:
@@ -277,7 +243,7 @@ spec:
     affinity: {}
     db:
       useExisting: true
-      endpoint: litellm-rw.ai.svc.cluster.local
+      endpoint: litellm-db-rw.ai.svc.cluster.local
       database: litellm
       url: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@$(DATABASE_HOST)/$(DATABASE_NAME)
       secret:
@@ -286,6 +252,7 @@ spec:
         passwordKey: password
       useStackgresOperator: false
       deployStandalone: false
+
     # Lifecycle hooks for the LiteLLM container
     #
     # Prefer the native /health/drain preStop hook over a fixed `sleep`: it marks
