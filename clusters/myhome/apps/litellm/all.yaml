@@ -53,44 +53,11 @@ spec:
     global:
       imageRegistry: "docker.m.daocloud.io"
     replicaCount: 1
-    # numWorkers: 2
+    numWorkers: 5
     image:
-      # Use "ghcr.io/berriai/litellm-database" for optimized image with database
       repository: ghcr.io/berriai/litellm-database
       pullPolicy: IfNotPresent
       tag: "v1.98.0"
-    serviceAccount:
-      # Specifies whether a service account should be created
-      create: false
-      # Automatically mount a ServiceAccount's API credentials?
-      automount: true
-      # Annotations to add to the service account
-      annotations: {}
-      # The name of the service account to use.
-      # If not set and create is true, a name is generated using the fullname template
-      name: ""
-    terminationGracePeriodSeconds: 90
-    topologySpreadConstraints:
-      []
-      # - maxSkew: 1
-      #   topologyKey: kubernetes.io/hostname
-      #   whenUnsatisfiable: DoNotSchedule
-      #   labelSelector:
-      #     matchLabels:
-      #       app: litellm
-
-    # At the time of writing, the litellm docker image requires write access to the
-    #  filesystem on startup so that prisma can install some dependencies.
-    podSecurityContext: {}
-    securityContext:
-      {}
-      # capabilities:
-      #   drop:
-      #     - ALL
-      # readOnlyRootFilesystem: false
-      # runAsNonRoot: true
-      # runAsUser: 1000
-
     # A list of Kubernetes Secret objects that will be exported to the LiteLLM proxy
     #  pod as environment variables.  These secrets can then be referenced in the
     #  configuration file (or "litellm" ConfigMap) with `os.environ/<Env Var Name>`
