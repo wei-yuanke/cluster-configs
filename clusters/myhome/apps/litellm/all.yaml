@@ -93,7 +93,6 @@ spec:
       # public web PKI. The production collector needs no CA override.
       caSecretName: ""                         # existing Secret holding ca.crt
       exportIntervalMs: ""                     # push cadence; the proxy defaults to 60000
-
     proxyConfigMap:
       create: true
     proxy_config:
@@ -191,54 +190,11 @@ spec:
       retries: 3 # Number of retries for the Job in case of failure
       backoffLimit: 4 # Backoff limit for Job restarts
       disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
-
-    # Log level for the litellm proxy (sets LITELLM_LOG in the deployment env).
-    # Rendered as a direct `env:` entry, which in Kubernetes takes precedence over
-    # any `envFrom:` source. If you currently source LITELLM_LOG from an
-    # environmentSecret or environmentConfigMap, set `logLevel: ""` here to
-    # disable injection — otherwise this value silently overrides your secret /
-    # configmap entry.
-    #
-    # Setting LITELLM_LOG inside `envVars:` below also wins: the template skips
-    # this injection entirely when envVars already defines LITELLM_LOG.
     logLevel: INFO
-
-    # Additional environment variables to be added to the deployment as a map of key-value pairs
     envVars:
       STORE_MODEL_IN_DB: "true"
-
-    # USE_DDTRACE: "true"
-    # Additional environment variables to be added to the deployment as a list of k8s env vars
-    extraEnvVars: {}
-
-    # if you want to override the container command, you can do so here
-    command: {}
-    # if you want to override the container args, you can do so here
-    args: {}
-
-    # - name: EXTRA_ENV_VAR
-    #   value: EXTRA_ENV_VAR_VALUE
-    # Additional Kubernetes resources to deploy with litellm
-    extraResources: []
-
     serviceMonitor:
       enabled: true
-      labels:
-        {}
-        # test: test
-      annotations:
-        {}
-        # kubernetes.io/test: test
-      interval: 15s
-      scrapeTimeout: 10s
-      relabelings: []
-      # - targetLabel: __meta_kubernetes_pod_node_name
-      #   replacement: $1
-      #   action: replace
-      namespaceSelector:
-        matchNames: []
-        # - test-namespace
-
 
 
 # ---
