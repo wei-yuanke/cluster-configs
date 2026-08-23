@@ -50,6 +50,8 @@ spec:
         namespace: flux
   interval: 10m
   values:
+    global:
+      imageRegistry: "docker.m.daocloud.io"
     replicaCount: 2
     numWorkers: 5
     image:
