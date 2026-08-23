@@ -272,13 +272,9 @@ spec:
     # - name: foo
     #   mountPath: "/etc/foo"
     #   readOnly: true
-
     nodeSelector: {}
-
     tolerations: []
-
     affinity: {}
-
     db:
       useExisting: true
       endpoint: litellm-rw.ai.svc.cluster.local
