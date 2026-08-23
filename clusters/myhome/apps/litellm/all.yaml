@@ -95,6 +95,10 @@ spec:
       general_settings:
         master_key: os.environ/PROXY_MASTER_KEY
         store_model_in_db: false
+        proxy_config_reload_interval_seconds: 30
+        database_connection_pool_limit: 10
+        proxy_batch_write_at: 60
+        disable_error_logs: True
       litellm_settings:
         request_timeout: 600
         set_verbose: False
@@ -251,16 +255,9 @@ spec:
 
 
 
-#     proxyConfigMap:
-#       create: true
 #     proxy_config:
 #       general_settings:
 
-#         master_key: os.environ/PROXY_MASTER_KEY
-#         proxy_config_reload_interval_seconds: 30
-#         database_connection_pool_limit: 10
-#         proxy_batch_write_at: 60
-#         disable_error_logs: True
 #     volumes: []
 #     # - name: foo
 #     #   secret:
