@@ -94,6 +94,11 @@ spec:
             api_base: http://192.168.3.98:11434/v1
       general_settings:
         master_key: os.environ/PROXY_MASTER_KEY
+        store_model_in_db: false
+      litellm_settings:
+        request_timeout: 600
+        set_verbose: False
+        json_logs: true
     resources: {}
     # Additional volumes on the output Deployment definition.
     volumes: []
@@ -250,16 +255,12 @@ spec:
 #       create: true
 #     proxy_config:
 #       general_settings:
-#         store_model_in_db: false
+
 #         master_key: os.environ/PROXY_MASTER_KEY
 #         proxy_config_reload_interval_seconds: 30
 #         database_connection_pool_limit: 10
 #         proxy_batch_write_at: 60
 #         disable_error_logs: True
-#       litellm_settings:
-#         request_timeout: 600
-#         set_verbose: False
-#         json_logs: true
 #     volumes: []
 #     # - name: foo
 #     #   secret:
