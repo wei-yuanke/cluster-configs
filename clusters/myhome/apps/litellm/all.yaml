@@ -139,11 +139,8 @@ spec:
     #   readOnly: true
 
     nodeSelector: {}
-
     tolerations: []
-
     affinity: {}
-
     db:
       useExisting: true
       endpoint: litellm-rw.ai.svc.cluster.local
@@ -178,27 +175,27 @@ spec:
       enabled: false
       architecture: standalone
       image:
-        repository: bitnamilegacy/redis
+        repository: docker.m.daocloud.io/bitnamilegacy/redis
         tag: 7.2.4-debian-12-r9
       sentinel:
         image:
-          repository: bitnamilegacy/redis-sentinel
+          repository: docker.m.daocloud.io/bitnamilegacy/redis-sentinel
           tag: 7.2.4-debian-12-r7
       metrics:
         image:
-          repository: bitnamilegacy/redis-exporter
+          repository: docker.m.daocloud.io/bitnamilegacy/redis-exporter
           tag: 1.58.0-debian-12-r4
       volumePermissions:
         image:
-          repository: bitnamilegacy/os-shell
+          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
           tag: 12-debian-12-r16
       sysctl:
         image:
-          repository: bitnamilegacy/os-shell
+          repository: docker.m.daocloud.io/bitnamilegacy/os-shell
           tag: 12-debian-12-r16
       kubectl:
         image:
-          repository: bitnamilegacy/kubectl
+          repository: docker.m.daocloud.io/bitnamilegacy/kubectl
           tag: 1.29.2-debian-12-r3
       coordination:
         # Set to false to keep the bundled Redis for response caching only and leave
