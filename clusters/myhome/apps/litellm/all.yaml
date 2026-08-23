@@ -155,7 +155,7 @@ spec:
     # above; the versioned tags the subchart ships with are gone from
     # docker.io/bitnami
     redis:
-      enabled: true
+      enabled: false
       architecture: standalone
       image:
         repository: bitnamilegacy/redis
