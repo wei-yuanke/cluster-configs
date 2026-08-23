@@ -200,7 +200,7 @@ spec:
       disableSchemaUpdate: false # Skip schema migrations for specific environments. When True, the job will exit with code 0.
     logLevel: DEBUG
     envVars:
-      STORE_MODEL_IN_DB: "true"
+      STORE_MODEL_IN_DB: "false"
     serviceMonitor:
       enabled: true
 
