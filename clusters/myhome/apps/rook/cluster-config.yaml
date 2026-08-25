@@ -134,7 +134,7 @@ spec:
             replicated:
               size: 2
           dataPool:
-            failureDomain: host
+            failureDomain: osd
             erasureCoded:
               dataChunks: 2
               codingChunks: 1
