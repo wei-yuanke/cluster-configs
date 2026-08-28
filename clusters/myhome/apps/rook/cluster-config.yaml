@@ -140,7 +140,7 @@ spec:
               codingChunks: 1
             parameters:
               bulk: "true"
-          preservePoolsOnDelete: true
+          preservePoolsOnDelete: false
           gateway:
             port: 80
             resources:
