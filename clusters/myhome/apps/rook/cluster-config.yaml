@@ -130,14 +130,16 @@ spec:
       - name: ceph-objectstore
         spec:
           metadataPool:
-            failureDomain: host
+            failureDomain: osd
             replicated:
               size: 2
           dataPool:
             failureDomain: osd
-            erasureCoded:
-              dataChunks: 2
-              codingChunks: 1
+            replicated:
+              size: 2
+            # erasureCoded:
+            #   dataChunks: 2
+            #   codingChunks: 1
             parameters:
               bulk: "true"
           preservePoolsOnDelete: false
@@ -147,8 +149,8 @@ spec:
               limits:
                 memory: "2Gi"
               requests:
-                cpu: "1000m"
-                memory: "1Gi"
+                cpu: "0"
+                memory: "0"
             # securePort: 443
             # sslCertificateRef:
             instances: 1
