@@ -1,17 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: GitRepository
-metadata:
-  name: immich
-  namespace: flux
-spec:
-  url: ssh://git@github.com/immich-app/immich-charts
-  secretRef:
-    name: my-app-git-ssh
-  ref:
-    tag: immich-0.13.1
-  interval: 5m
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -20,10 +7,10 @@ metadata:
 spec:
   chart:
     spec:
-      chart: ./charts/immich
+      chart: ./charts/immich-0.13.1.tgz
       sourceRef:
         kind: GitRepository
-        name: immich
+        name: cluster-configs-repo
         namespace: flux
   interval: 10m
   values:
