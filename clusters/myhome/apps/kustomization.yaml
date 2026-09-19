@@ -45,7 +45,7 @@ resources:
   #- kuboard
   #- hermes-operator
   - hermes-agent
-  - litellm
+  # - litellm
   # - gatekeeper
   # - hindsight
   - apisix
