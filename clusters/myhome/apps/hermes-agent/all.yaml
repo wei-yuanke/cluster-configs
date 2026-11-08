@@ -8,7 +8,7 @@ spec:
   interval: 10m
   chart:
     spec:
-      chart: ./charts/hermes-agent-0.3.6.tgz
+      chart: ./charts/hermes-agent-0.3.7.tgz
       sourceRef:
         kind: GitRepository
         name: cluster-configs-repo
@@ -20,6 +20,10 @@ spec:
       name: hermes-agent
       tag: v0.6
     replicas: 1
+    hostAliases:
+      - ip: 192.168.3.101
+        hostnames:
+          - REMOVED
     env:
       REMOVED
       HERMES_WEBUI_TRUSTED_AUTH_HEADER: X-Forwarded-User
