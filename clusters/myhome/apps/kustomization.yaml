@@ -17,7 +17,7 @@ resources:
   # - kagent
   #- agent-hub
   - prometheus-community
-  - open-webui
+  #- open-webui
   #- filebrowser
   #- openkruise
   - twingate
