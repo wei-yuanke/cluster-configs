@@ -31,7 +31,6 @@ resources:
   # - gatekeeper
   # - hami
   # - hindsight
-  # - hermes-operator
   # - jupyterhub
   # - kagent
   # - kube-stack
