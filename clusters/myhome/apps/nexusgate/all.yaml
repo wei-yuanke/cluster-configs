@@ -48,7 +48,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:17-alpine
+          image: docker.m.daocloud.io/library/postgres:17-alpine
           env:
             - name: POSTGRES_USER
               value: "nexusgate"
@@ -111,7 +111,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:alpine
+          image: docker.m.daocloud.io/library/redis:alpine
           ports:
             - containerPort: 6379
               protocol: TCP
