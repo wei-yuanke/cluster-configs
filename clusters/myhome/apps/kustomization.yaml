@@ -12,7 +12,6 @@ resources:
   - immich
   - metallb
   - myserver
-  - nexusgate
   - prometheus-community
   - rook
   - samba
@@ -40,6 +39,7 @@ resources:
   # - minio
   # - metrics-server
   # - n8n
+  # - nexusgate
   # - nginx
   # - nginx-ingress
   # - ollama-gateway
