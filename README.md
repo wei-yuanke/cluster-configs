@@ -8,7 +8,7 @@
 - **同步频率**: 每 2 分钟自动同步
 - **硬件环境**: 异构节点（新旧硬件混合）
 - **特殊适配**: 部分老节点 CPU 不支持 v2 微指令，需使用自定义 Calico 镜像
-- **仓库地址**: `git@github.com:weiyuanke/cluster-configs.git`
+- **仓库地址**: 推送双远端（GitHub `git@github.com:wei-yuanke/cluster-configs.git` + Gitee `https://gitee.com/weiyuanke/cluster-configs.git`）；集群 FluxCD 从 Gitee 拉取
 
 ## 架构
 
@@ -91,23 +91,24 @@ spec:
 |------|------|------|
 | [cert-manager](./clusters/myhome/apps/cert-manager/) | TLS 证书自动管理 | ✅ |
 | [metallb](./clusters/myhome/apps/metallb/) | LoadBalancer 服务暴露 | ✅ |
-| [nginx-ingress](./clusters/myhome/apps/nginx-ingress/) | Ingress 控制器 | ✅ |
+| [nginx-ingress](./clusters/myhome/apps/nginx-ingress/) | Ingress 控制器 | ❌ |
 | [rook-ceph](./clusters/myhome/apps/rook/) | Ceph 分布式存储 | ✅ |
-| [hami](./clusters/myhome/apps/hami/) | GPU 设备调度与虚拟化 | ✅ |
+| [hami](./clusters/myhome/apps/hami/) | GPU 设备调度与虚拟化 | ❌ |
 
 ### 平台与中间件
 
 | 应用 | 用途 | 状态 |
 |------|------|------|
 | [cnpg](./clusters/myhome/apps/cnpg/) | PostgreSQL 运算符 | ✅ |
-| [hermes-operator](./clusters/myhome/apps/hermes-operator/) | Hermes 运算符 | ✅ |
+| [hermes-agent](./clusters/myhome/apps/hermes-agent/) | Hermes Agent | ✅ |
 | [prometheus-community](./clusters/myhome/apps/prometheus-community/) | Prometheus 生态组件 | ✅ |
+| [ubuntu-server](./clusters/myhome/apps/ubuntu-server/) | Ubuntu 服务器 | ✅ |
 
 ### AI/LLM 服务
 
 | 应用 | 用途 | 状态 |
 |------|------|------|
-| [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ✅ |
+| [open-webui](./clusters/myhome/apps/open-webui/) | LLM Web 界面 | ❌ |
 | [voidllm](./clusters/myhome/apps/voidllm/) | LLM 代理网关 | ❌ |
 
 ### 应用服务
@@ -118,7 +119,7 @@ spec:
 | [filebrowser](./clusters/myhome/apps/filebrowser/) | Web 文件管理器 | ❌ |
 | [immich](./clusters/myhome/apps/immich/) | 照片/视频管理 | ✅ |
 | [myserver](./clusters/myhome/apps/myserver/) | 个人服务 | ✅ |
-| [n8n](./clusters/myhome/apps/n8n/) | 工作流自动化工具 | ✅ |
+| [n8n](./clusters/myhome/apps/n8n/) | 工作流自动化工具 | ❌ |
 | [nexusgate](./clusters/myhome/apps/nexusgate/) | Nexus 网关服务 | ✅ |
 | [searxng](./clusters/myhome/apps/searxng/) | 隐私搜索引擎 | ❌ |
 | [ttyd](./clusters/myhome/apps/ttyd/) | Web 终端 | ❌ |
@@ -127,7 +128,7 @@ spec:
 
 | 应用 | 用途 | 状态 |
 |------|------|------|
-| [tailscale](./clusters/myhome/apps/tailscale/) | VPN 组网 | ✅ |
+| [tailscale](./clusters/myhome/apps/tailscale/) | VPN 组网 | ❌ |
 | [twingate](./clusters/myhome/apps/twingate/) | 零信任网络访问 | ✅ |
 | [samba](./clusters/myhome/apps/samba/) | SMB 文件共享 | ✅ |
 
@@ -135,7 +136,7 @@ spec:
 
 以下应用已配置但当前禁用（在 `kustomization.yaml` 中注释）：
 
-`agent-hub` · `cloudshell` · `dify` · `docker-registry` · `filebrowser` · `fluid` · `jupyterhub` · `kagent` · `kube-stack` · `kubeflow` · `kubesphere` · `kuboard` · `metrics-server` · `nginx` · `ollama-gateway` · `opencost` · `openkruise` · `openproject` · `plane` · `rocm-operator` · `searxng` · `ttyd` · `voidllm`
+`agent-hub` · `apisix` · `cloudshell` · `dify` · `docker-registry` · `filebrowser` · `fluid` · `gatekeeper` · `hami` · `hindsight` · `jupyterhub` · `kagent` · `kube-stack` · `kubeflow` · `kubesphere` · `kuboard` · `litellm` · `metrics-server` · `n8n` · `nginx` · `nginx-ingress` · `ollama-gateway` · `open-webui` · `openkruise` · `openproject` · `opencost` · `plane` · `ragflow` · `rocm-operator` · `searxng` · `tailscale` · `tetragon` · `ttyd` · `voidllm`
 
 ## 常用命令
 
