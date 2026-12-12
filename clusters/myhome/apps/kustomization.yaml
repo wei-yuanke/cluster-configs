@@ -16,7 +16,6 @@ resources:
   - prometheus-community
   - rook
   - samba
-  - tailscale
   - twingate
   - ubuntu-server
 
@@ -52,6 +51,7 @@ resources:
   # - ragflow
   # - rocm-operator
   # - searxng
+  # - tailscale
   # - tetragon
   # - ttyd
   # - voidllm
