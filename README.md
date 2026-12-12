@@ -8,7 +8,6 @@
 - **同步频率**: 每 2 分钟自动同步
 - **硬件环境**: 异构节点（新旧硬件混合）
 - **特殊适配**: 部分老节点 CPU 不支持 v2 微指令，需使用自定义 Calico 镜像
-- **仓库地址**: 推送双远端（GitHub `git@github.com:wei-yuanke/cluster-configs.git` + Gitee `https://gitee.com/weiyuanke/cluster-configs.git`）；集群 FluxCD 从 Gitee 拉取
 
 ## 架构
 
